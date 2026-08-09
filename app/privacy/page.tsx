@@ -1,0 +1,3 @@
+import Container from "@/components/Container";
+export const metadata = { title: "Privacy Policy" };
+export default function PrivacyPage() { return <section className="section"><Container><h1 className="text-5xl font-black">Privacy Policy</h1><div className="prose-lite mt-8 max-w-3xl"><p>This starter policy should be reviewed and customised to reflect the exact data BuduTech collects, why it is collected, how long it is retained, the processors used, and the rights available to users.</p><p>Do not publish this page as final legal advice without reviewing it for your actual operations and applicable law.</p></div></Container></section>; }
