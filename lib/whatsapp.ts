@@ -1,89 +1,45 @@
 import { site, whatsappUrl } from "@/lib/site";
-import {
-  getPackagePrice,
-} from "@/data/packages";
+import { getPackagePrice } from "@/data/packages";
 
 export type WhatsAppLeadOptions = {
   service?: string;
   packageName?: string;
+  name?: string;
+  email?: string;
 };
 
-export function createWhatsAppMessage({
-  service = "CAC Registration",
-  packageName = "",
-}: WhatsAppLeadOptions = {}) {
-  const isNigeria =
-    service.includes("Business Name") ||
-    service.includes("Limited Company") ||
-    service.includes("NGO") ||
-    service.includes("CAC");
+export function createWhatsAppMessage({ service = "CAC Registration", packageName = "", name = "", email = "" }: WhatsAppLeadOptions = {}) {
+  const packagePrice =
+    service === "Business Name" || service === "Limited Company" || service === "NGO / Incorporated Trustees"
+      ? getPackagePrice(service, packageName)
+      : "";
 
-  let price = "";
+  const packageLine = packageName ? `${packageName} Package${packagePrice ? ` (${packagePrice})` : ""}` : "Not yet selected";
+  const identity = name ? `Hello BuduTech, my name is ${name}.` : "Hello BuduTech,";
 
   if (service === "Business Name") {
-    price = getPackagePrice(
-      "Business Name",
-      packageName
-    );
+    return `${identity} I found BuduTech through your website and I'd like to register my business name in Nigeria.\n\nPackage: ${packageLine}${email ? `\nEmail: ${email}` : ""}\n\nPlease confirm the requirements and next steps for me.`;
   }
 
   if (service === "Limited Company") {
-    price = getPackagePrice(
-      "Limited Company",
-      packageName
-    );
+    return `${identity} I found BuduTech through your website and I'd like to register a Limited Liability Company in Nigeria.\n\nPackage: ${packageLine}${email ? `\nEmail: ${email}` : ""}\n\nPlease confirm the requirements and next steps for me.`;
   }
 
   if (service === "NGO / Incorporated Trustees") {
-    price = getPackagePrice(
-      "NGO / Incorporated Trustees",
-      packageName
-    );
-  }
-
-  const packageLine = packageName
-    ? `${packageName} Package${price ? ` (${price})` : ""}`
-    : "Not yet selected";
-
-  if (isNigeria) {
-    return `Hello BuduTech, I came from your website and I'd like to proceed with my business registration.
-
-Registration type: ${service}
-Package: ${packageLine}
-
-Please confirm the requirements and next steps for me.`;
+    return `${identity} I found BuduTech through your website and I'd like to register an NGO / Incorporated Trustees organisation in Nigeria.\n\nPackage: ${packageLine}${email ? `\nEmail: ${email}` : ""}\n\nPlease confirm the requirements and next steps for me.`;
   }
 
   if (service === "UK Company Registration") {
-    return `Hello BuduTech, I came from your website and I'm interested in UK company registration.
-
-Service: UK Company Registration
-Package: ${packageLine}
-
-Please confirm the requirements, process and next steps for me.`;
+    return `${identity} I found BuduTech through your website and I'm interested in UK company registration.${email ? `\nEmail: ${email}` : ""}\n\nPlease confirm the requirements, process and next steps for me.`;
   }
 
   if (service === "US Company Registration") {
-    return `Hello BuduTech, I came from your website and I'm interested in US company registration.
-
-Service: US Company Registration
-Package: ${packageLine}
-
-Please confirm the requirements, process and next steps for me.`;
+    return `${identity} I found BuduTech through your website and I'm interested in US company registration.${email ? `\nEmail: ${email}` : ""}\n\nPlease confirm the requirements, process and next steps for me.`;
   }
 
-  return `Hello BuduTech, I came from your website and I'd like to get started.
-
-Service: ${service}
-Package: ${packageLine}
-
-Please confirm the requirements and next steps for me.`;
+  return `${identity} I found BuduTech through your website and I'd like to get started.\n\nService: ${service}\nPackage: ${packageLine}${email ? `\nEmail: ${email}` : ""}\n\nPlease confirm the requirements and next steps for me.`;
 }
 
-export function getWhatsAppUrl(
-  options: WhatsAppLeadOptions = {}
-) {
-  return whatsappUrl(
-    createWhatsAppMessage(options)
-  );
+export function getWhatsAppUrl(options: WhatsAppLeadOptions = {}) {
+  return whatsappUrl(createWhatsAppMessage(options));
 }
