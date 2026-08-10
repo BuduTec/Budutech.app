@@ -105,7 +105,13 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <Container className="grid gap-12 lg:grid-cols-[1fr_.7fr]">
           <div>
             <span className="eyebrow">Why BuduTech</span>
-            <h2 className="mt-3 text-3xl font-black">A structured process from start to finish.</h2>
+            <h2 className="mt-3 text-3xl font-black">Why this service matters for your business.</h2>
+        <p className="mt-4 max-w-3xl leading-7 text-slate-600">
+          Registering or formalising your business is not just about getting a certificate.
+          It can make your business easier to trust, easier to present professionally and
+          better positioned for opportunities such as grants, partnerships, contracts and
+          other business opportunities.
+        </p>
             <div className="mt-7 space-y-4">
               {service.includes.map((x) => (
                 <div key={x} className="flex gap-3">
@@ -115,7 +121,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               ))}
             </div>
 
-            <h2 className="mt-12 text-3xl font-black">How it works</h2>
+            <h2 className="mt-12 text-3xl font-black">Who is this for?</h2>
+        <p className="mt-4 leading-7 text-slate-600">
+          This service is for entrepreneurs, founders, business owners, startups,
+          organisations and anyone who wants to build a more credible business presence
+          and become better prepared for serious opportunities.
+        </p>
+
+        <h2 className="mt-12 text-3xl font-black">How it works</h2>
             <div className="mt-7 space-y-5">
               {service.process.map((x, i) => (
                 <div key={x} className="flex gap-4">
