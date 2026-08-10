@@ -13,7 +13,7 @@ export default function ServicesPage() {
   return (
     <section className="section">
       <Container>
-        <span className="eyebrow">Our services</span>
+        <span className="eyebrow">What Are You Trying to Build?</span>
         <h1 className="mt-3 max-w-4xl text-5xl font-black tracking-tight">Everything you need to build, formalise and grow your business.</h1>
         <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">Choose a service below or use Get Started if you are not sure where to begin.</p>
         <div className="mt-14 space-y-16">

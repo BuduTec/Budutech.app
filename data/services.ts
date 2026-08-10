@@ -28,8 +28,8 @@ export const services: Service[] = [
     shortTitle: "Business Name Registration",
     region: "Nigeria",
     category: "Business Registration",
-    description: "Formalise your business with a CAC-registered business name and the core documentation you need to operate with greater confidence.",
-    audience: "Entrepreneurs, freelancers, small businesses and founders starting in Nigeria.",
+    description: "Your hustle has a name. Now make it official. Register your Business Name and start building a recognised business identity you can use as you grow.",
+    audience: "People starting a business, entrepreneurs already selling through WhatsApp or Instagram, freelancers and small business owners who want a proper business identity.",
     price: "From ₦34,999",
     popular: true,
     packages: [
@@ -69,8 +69,8 @@ export const services: Service[] = [
     shortTitle: "Limited Company Registration",
     region: "Nigeria",
     category: "Business Registration",
-    description: "Register a Nigerian limited liability company and establish a stronger corporate structure for growth, contracts and credibility.",
-    audience: "Founders, startups, SMEs and organisations that need a corporate structure.",
+    description: "If you are building something serious, give it a serious structure. Register a Nigerian Limited Liability Company for a business you want to grow, work with bigger organisations and build beyond yourself.",
+    audience: "Founders, startups, existing business owners, SMEs and entrepreneurs preparing for bigger clients, contracts, partnerships or long-term growth.",
     price: "From ₦65,000",
     popular: true,
     packages: [
@@ -109,8 +109,8 @@ export const services: Service[] = [
     shortTitle: "NGO Registration",
     region: "Nigeria",
     category: "Business Registration",
-    description: "Set up an organisation through the appropriate incorporated trustees process with structured guidance from start to finish.",
-    audience: "Founders of NGOs, associations, faith-based organisations and community organisations.",
+    description: "Turn your cause into a recognised organisation. Get structured support for registering a church, foundation, association, charity or community organisation through the appropriate Incorporated Trustees process.",
+    audience: "Churches, foundations, charities, associations, community groups and social impact organisations that want a recognised structure and proper documentation.",
     price: "From ₦130,000",
     packages: [
       {
