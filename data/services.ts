@@ -1,10 +1,3 @@
-export type ServicePackage = {
-  name: "Basic" | "Premium";
-  price: string;
-  description: string;
-  includes: string[];
-};
-
 export type Service = {
   slug: string;
   title: string;
@@ -18,7 +11,6 @@ export type Service = {
   includes: string[];
   process: string[];
   faqs: { q: string; a: string }[];
-  packages?: ServicePackage[];
 };
 
 export const services: Service[] = [
@@ -28,36 +20,12 @@ export const services: Service[] = [
     shortTitle: "Business Name Registration",
     region: "Nigeria",
     category: "Business Registration",
-    description: "Your hustle has a name. Now make it official. Register your Business Name and start building a recognised business identity you can use as you grow.",
-    audience: "People starting a business, entrepreneurs already selling through WhatsApp or Instagram, freelancers and small business owners who want a proper business identity.",
-    price: "From ₦34,999",
+    description: "Formalise your business with a CAC-registered business name and the core documentation you need to operate with greater confidence.",
+    audience: "Entrepreneurs, freelancers, small businesses and founders starting in Nigeria.",
+    price: "From ₦24,999",
     popular: true,
-    packages: [
-      {
-        name: "Basic",
-        price: "₦34,999",
-        description: "Get your business name officially registered with the core documents you need to start operating professionally.",
-        includes: [
-          "Business Name Registration",
-          "CAC Certificate of Registration",
-          "Certified Status Report",
-          "Tax Identification Number (TIN)",
-          "Business Grants Alert Access"
-        ]
-      },
-      {
-        name: "Premium",
-        price: "₦45,000",
-        description: "Everything in Basic, plus the digital presence and professional branding support to help your business look established.",
-        includes: [
-          "Everything in Basic",
-          "Google Business Profile Setup & Optimization",
-          "Professional Business Letterhead Design"
-        ]
-      }
-    ],
     includes: ["CAC incorporation documentation", "JTB TIN", "Status documentation", "Registration guidance"],
-    process: ["Choose your package", "Submit your details and documents", "We process the registration", "Receive your registration documents"],
+    process: ["Choose your structure", "Submit your details and documents", "We process the registration", "Receive your registration documents"],
     faqs: [
       { q: "How long does registration take?", a: "Processing time depends on CAC workflow, name availability and document completeness. We keep you updated through the process." },
       { q: "Can I upgrade later?", a: "Yes. A business name can be considered for conversion or restructuring when your business grows and your circumstances require it." }
@@ -69,36 +37,12 @@ export const services: Service[] = [
     shortTitle: "Limited Company Registration",
     region: "Nigeria",
     category: "Business Registration",
-    description: "If you are building something serious, give it a serious structure. Register a Nigerian Limited Liability Company for a business you want to grow, work with bigger organisations and build beyond yourself.",
-    audience: "Founders, startups, existing business owners, SMEs and entrepreneurs preparing for bigger clients, contracts, partnerships or long-term growth.",
+    description: "Register a Nigerian limited liability company and establish a stronger corporate structure for growth, contracts and credibility.",
+    audience: "Founders, startups, SMEs and organisations that need a corporate structure.",
     price: "From ₦65,000",
     popular: true,
-    packages: [
-      {
-        name: "Basic",
-        price: "₦65,000",
-        description: "A solid corporate foundation with the essential incorporation and tax documents.",
-        includes: [
-          "Certificate of Incorporation",
-          "Certified Status Report",
-          "Memorandum & Articles of Association (MEMART)",
-          "Tax Identification Number (TIN)",
-          "Business Grants Alert Access"
-        ]
-      },
-      {
-        name: "Premium",
-        price: "₦84,999",
-        description: "Everything in Basic, plus professional business presence and branding support.",
-        includes: [
-          "Everything in Basic",
-          "Google Business Profile Setup & Optimization",
-          "Professional Business Letterhead Design"
-        ]
-      }
-    ],
     includes: ["CAC incorporation", "Corporate documentation", "JTB TIN", "Registration guidance"],
-    process: ["Choose your package", "Provide shareholder/director information", "Prepare and file documents", "Receive company documents"],
+    process: ["Select company structure", "Provide shareholder/director information", "Prepare and file documents", "Receive company documents"],
     faqs: [
       { q: "Who should register a limited company?", a: "It is commonly suitable for businesses that want a corporate structure, clearer separation between the company and its owners, or room to scale." }
     ]
@@ -109,40 +53,11 @@ export const services: Service[] = [
     shortTitle: "NGO Registration",
     region: "Nigeria",
     category: "Business Registration",
-    description: "Turn your cause into a recognised organisation. Get structured support for registering a church, foundation, association, charity or community organisation through the appropriate Incorporated Trustees process.",
-    audience: "Churches, foundations, charities, associations, community groups and social impact organisations that want a recognised structure and proper documentation.",
-    price: "From ₦130,000",
-    packages: [
-      {
-        name: "Basic",
-        price: "₦130,000",
-        description: "Core registration processing and documentation for your NGO, church, association or organisation.",
-        includes: [
-          "Name Availability Search",
-          "CAC Registration Processing",
-          "Certificate of Incorporation",
-          "Certified Constitution",
-          "Certified Trustees Documentation",
-          "Registration Guidance",
-          "Tax Identification Number",
-          "Newspaper Publication"
-        ]
-      },
-      {
-        name: "Premium",
-        price: "₦180,000",
-        description: "Everything in Basic, plus professional presentation, digital presence and SCUML support where applicable.",
-        includes: [
-          "Everything in Basic",
-          "Professional NGO Letterhead Design",
-          "Google Business Profile Setup (where applicable)",
-          "Basic Digital Presence Consultation",
-          "SCUML Certificate"
-        ]
-      }
-    ],
+    description: "Set up an organisation through the appropriate incorporated trustees process with structured guidance from start to finish.",
+    audience: "Founders of NGOs, associations, faith-based organisations and community organisations.",
+    price: "Custom quote",
     includes: ["Registration guidance", "Documentation support", "Filing coordination", "Post-registration guidance"],
-    process: ["Choose your package", "Discuss your organisation and prepare documents", "Submit and monitor the process", "Receive your registration documents"],
+    process: ["Discuss your organisation", "Prepare trustees and objectives", "Prepare required publications/documents", "Submit and monitor the process"],
     faqs: []
   },
   {

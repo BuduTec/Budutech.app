@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://budutech.app/sitemap.xml

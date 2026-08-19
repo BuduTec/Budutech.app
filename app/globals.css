@@ -17,9 +17,8 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   color: var(--ink);
-  background: #f4f7fb;
+  background: white;
   font-family: Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
 }
 a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; }
@@ -43,96 +42,3 @@ button, input, textarea, select { font: inherit; }
 }
 .prose-lite p { color: var(--muted); line-height: 1.8; }
 .prose-lite li { margin-top: 8px; color: var(--muted); }
-
-
-/* BuduTech visual depth: less white, more movement, still premium and corporate. */
-.site-surface {
-  background: linear-gradient(135deg, #ffffff 0%, #f4f8fd 52%, #eaf2fb 100%);
-}
-
-.glass-card {
-  background: rgba(255, 255, 255, .78);
-  border: 1px solid rgba(255, 255, 255, .9);
-  box-shadow: 0 24px 70px rgba(11, 18, 32, .09);
-  backdrop-filter: blur(14px);
-}
-
-.interactive-card {
-  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-}
-
-.interactive-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 24px 60px rgba(11, 18, 32, .12);
-  border-color: rgba(11, 99, 206, .28);
-}
-
-.section-dark {
-  position: relative;
-  overflow: hidden;
-  color: white;
-  background:
-    radial-gradient(circle at 10% 10%, rgba(11, 99, 206, .38), transparent 32%),
-    radial-gradient(circle at 90% 80%, rgba(244, 197, 66, .16), transparent 26%),
-    #0b1220;
-}
-
-.section-dark::before {
-  content: "";
-  position: absolute;
-  width: 360px;
-  height: 360px;
-  right: -180px;
-  top: -180px;
-  border-radius: 999px;
-  background: rgba(229, 57, 53, .12);
-  filter: blur(8px);
-}
-
-.section-dark > * { position: relative; z-index: 1; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .interactive-card { transition: none; }
-  .interactive-card:hover { transform: none; }
-}
-
-
-/* BuduTech brand colour system */
-:root {
-  --budu-blue: #0B63CE;
-  --budu-navy: #0B1220;
-  --budu-yellow: #F4C542;
-  --budu-red: #E53935;
-  --budu-surface: #F4F7FB;
-  --budu-white: #FFFFFF;
-}
-
-.bg-brand-blue { background-color: var(--budu-blue); }
-.text-brand-blue { color: var(--budu-blue); }
-.border-brand-blue { border-color: var(--budu-blue); }
-
-.bg-brand-ink { background-color: var(--budu-navy); }
-.text-brand-ink { color: var(--budu-navy); }
-
-.bg-brand-yellow { background-color: var(--budu-yellow); }
-.text-brand-yellow { color: var(--budu-yellow); }
-
-.bg-brand-red { background-color: var(--budu-red); }
-.text-brand-red { color: var(--budu-red); }
-
-.budutech-accent {
-  background: linear-gradient(135deg, var(--budu-blue), #174ea6);
-}
-
-.budutech-highlight {
-  background: linear-gradient(135deg, #fff9df, #fffdf5);
-  border: 1px solid rgba(244, 197, 66, .35);
-}
-
-.budutech-page {
-  background:
-    radial-gradient(circle at 8% 12%, rgba(11, 99, 206, .055), transparent 25%),
-    radial-gradient(circle at 92% 42%, rgba(244, 197, 66, .045), transparent 22%),
-    var(--budu-surface);
-}

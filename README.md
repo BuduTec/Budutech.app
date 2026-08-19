@@ -1,21 +1,45 @@
-# BuduTech.app — Plan B Precision Patch
+# BuduTech Corporate Website
 
-This bundle applies the agreed fixes to `BuduTec/Budutech.app`.
+Production-oriented Next.js corporate website for BuduTech Services LTD.
 
-Changes:
-1. `budutech.app` becomes the single canonical domain.
-2. Meta Pixel `1915513149012218` is preserved. WhatsApp intent now fires Meta's standard `Lead` event plus a custom `WhatsAppLead` event.
-3. The supplied founder photo replaces `YOUR PHOTO`.
-4. Review summary uses the official GBP figures: 4.7 rating / 20 reviews.
-5. Stale relative review dates such as “5 days ago” are removed rather than converted into invented dates. Existing absolute dates remain.
-6. A trust/proof section adds RC 9626592, 50+ clients, 3+ years, and the 4.7/20 Google proof point.
+## Stack
 
-Apply from the repository root:
+- Next.js 15
+- React 19
+- TypeScript
+- Tailwind CSS
+- Lucide React
 
-    python apply_budutech_patch.py
+## Local setup
 
-The script validates important markers and stops if the repository structure differs materially.
+```bash
+npm install
+npm run typecheck
+npm run build
+npm run dev
+```
 
-Important: the repo currently contains 17 genuine review records, while the official GBP total is 20. The patch does not invent the missing three reviews. It displays the official 20-review total and keeps the 17 genuine reviews as featured reviews.
+## Vercel
 
-No Google Analytics or Clarity ID is invented because those IDs were not supplied.
+Import the repository into Vercel. No special build command is required; Vercel will use `next build`.
+
+Add the variables from `.env.example` in the Vercel project settings. Replace the placeholder WhatsApp number, phone and email before production.
+
+## Important before launch
+
+1. Replace the placeholder contact details in `.env.local` / Vercel environment variables.
+2. Replace the starter privacy and terms content with your approved policies.
+3. Verify every price and service scope before publishing.
+4. Add your real logo and approved brand assets if desired.
+5. Connect your analytics and Meta Pixel IDs through a proper environment-backed implementation.
+6. Test WhatsApp links on mobile.
+7. Test every service URL and sitemap after deployment.
+8. Connect `blog.budutech.app` as the Knowledge Hub.
+
+## Architecture
+
+`budutech.app` is the corporate/commercial layer.
+
+`blog.budutech.app` remains the long-form knowledge and SEO/AEO layer.
+
+The service data is centralised in `data/services.ts` so pricing and service content are not scattered across the UI.

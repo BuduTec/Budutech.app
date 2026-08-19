@@ -1,0 +1,6 @@
+{
+  "name": "BuduTech - CAC Business Registration & Services",
+  "description": "Official CAC business registration funnel and services portal for BuduTech in Nigeria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
