@@ -13,9 +13,9 @@ export const site = {
     process.env.NEXT_PUBLIC_BLOG_URL ||
     "https://blog.budutech.app",
 
-  whatsapp: "23427591229",
+  whatsapp: "2349027591229",
 
-  phone: "+23427591229",
+  phone: "+2349027591229",
 
   email:
     process.env.NEXT_PUBLIC_EMAIL ||

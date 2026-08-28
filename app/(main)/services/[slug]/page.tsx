@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Container from "@/components/Container";
 import CTA from "@/components/CTA";
@@ -65,11 +66,26 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <h2 className="mt-12 text-3xl font-black">How it works</h2>
             <div className="mt-7 space-y-5">{service.process.map((x, i) => <div key={x} className="flex gap-4"><div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-blue text-sm font-black text-white">{i + 1}</div><div className="pt-1 font-semibold">{x}</div></div>)}</div>
           </div>
-          <aside className="h-fit rounded-2xl border border-slate-200 p-7 shadow-soft">
-            <span className="text-xs font-black uppercase tracking-[.15em] text-slate-500">Starting point</span>
-            <div className="mt-3 text-3xl font-black">{service.price}</div>
-            <p className="mt-3 text-sm leading-6 text-slate-600">Final pricing may depend on the exact requirements and jurisdiction. Request a current quote before payment.</p>
-            <Link href="/get-started" className="mt-6 block rounded-xl bg-brand-blue px-5 py-3 text-center font-black text-white">Get a quote</Link>
+          <aside className="space-y-6">
+            <div className="h-fit rounded-2xl border border-slate-200 p-7 shadow-soft">
+              <span className="text-xs font-black uppercase tracking-[.15em] text-slate-500">Starting point</span>
+              <div className="mt-3 text-3xl font-black">{service.price}</div>
+              <p className="mt-3 text-sm leading-6 text-slate-600">Final pricing may depend on the exact requirements and jurisdiction. Request a current quote before payment.</p>
+              <Link href="/get-started" className="mt-6 block rounded-xl bg-brand-blue px-5 py-3 text-center font-black text-white">Get a quote</Link>
+            </div>
+            {slug === "ngo-incorporated-trustees" && (
+              <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-soft">
+                <Image 
+                  src="/IMG-20260813-WA0006.jpg" 
+                  alt="NGO Registration Packages" 
+                  width={600} 
+                  height={800} 
+                  className="w-full h-auto object-cover block"
+                  referrerPolicy="no-referrer"
+                  unoptimized
+                />
+              </div>
+            )}
           </aside>
         </Container>
       </section>
