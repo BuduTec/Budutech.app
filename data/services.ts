@@ -22,9 +22,9 @@ export const services: Service[] = [
     category: "Business Registration",
     description: "Formalise your business with a CAC-registered business name and the core documentation you need to operate with greater confidence.",
     audience: "Entrepreneurs, freelancers, small businesses and founders starting in Nigeria.",
-    price: "From ₦24,999",
+    price: "From ₦34,999",
     popular: true,
-    includes: ["CAC incorporation documentation", "JTB TIN", "Status documentation", "Registration guidance"],
+    includes: ["Business Name Registration", "CAC Certificate of Registration", "Certified Status Report", "Tax Identification Number (TIN)", "Business Grants Alert Access"],
     process: ["Choose your structure", "Submit your details and documents", "We process the registration", "Receive your registration documents"],
     faqs: [
       { q: "How long does registration take?", a: "Processing time depends on CAC workflow, name availability and document completeness. We keep you updated through the process." },
@@ -41,7 +41,7 @@ export const services: Service[] = [
     audience: "Founders, startups, SMEs and organisations that need a corporate structure.",
     price: "From ₦65,000",
     popular: true,
-    includes: ["CAC incorporation", "Corporate documentation", "JTB TIN", "Registration guidance"],
+    includes: ["Certificate of Incorporation", "Certified Status Report", "Memorandum & Articles of Association (MEMART)", "Tax Identification Number (TIN)", "Business Grants Alert Access"],
     process: ["Select company structure", "Provide shareholder/director information", "Prepare and file documents", "Receive company documents"],
     faqs: [
       { q: "Who should register a limited company?", a: "It is commonly suitable for businesses that want a corporate structure, clearer separation between the company and its owners, or room to scale." }
@@ -55,8 +55,8 @@ export const services: Service[] = [
     category: "Business Registration",
     description: "Set up an organisation through the appropriate incorporated trustees process with structured guidance from start to finish.",
     audience: "Founders of NGOs, associations, faith-based organisations and community organisations.",
-    price: "Custom quote",
-    includes: ["Registration guidance", "Documentation support", "Filing coordination", "Post-registration guidance"],
+    price: "From ₦130,000",
+    includes: ["Name Availability Search", "CAC Registration Processing", "Certificate of Incorporation", "Certified Constitution", "Certified Trustees Documentation", "Registration Guidance", "Tax Identification Number (TIN)", "Newspaper Publication"],
     process: ["Discuss your organisation", "Prepare trustees and objectives", "Prepare required publications/documents", "Submit and monitor the process"],
     faqs: []
   },
