@@ -3,7 +3,7 @@ export const site = {
   shortName: "BuduTech",
 
   description:
-    "BuduTech helps entrepreneurs and organisations register, formalise, digitise and grow businesses in Nigeria, the UK and the USA.",
+    "BuduTech helps Nigerian entrepreneurs and growing businesses establish, digitise, develop and scale through corporate services, digital technology, practical education and business solutions.",
 
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
@@ -19,11 +19,13 @@ export const site = {
 
   email:
     process.env.NEXT_PUBLIC_EMAIL ||
-    "hello@budutech.app",
+    "info@budutech.app",
 
   rcNumber: "9626592",
 
-  founder: "Emmanuel Buduka",
+  founder: "Elu Buduka Emmanuel",
+  location: "Port Harcourt, Rivers State, Nigeria",
+  complianceEmail: "compliance@budutech.app",
 
   locations: [
     "Nigeria",

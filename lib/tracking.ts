@@ -1,3 +1,9 @@
+declare global {
+  interface Window {
+    dataLayer?: Record<string, unknown>[];
+  }
+}
+
 export const track = (eventName: string, data: Record<string, any> = {}) => {
   if (typeof window === "undefined") return;
 

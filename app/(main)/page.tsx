@@ -13,30 +13,30 @@ export default function Home() {
       <section className="overflow-hidden border-b border-slate-200 bg-gradient-to-b from-brand-soft to-white">
         <Container className="grid min-h-[680px] items-center gap-12 py-16 lg:grid-cols-[1.1fr_.9fr]">
           <div>
-            <span className="eyebrow">Business infrastructure for ambitious founders</span>
+            <span className="eyebrow">Establish · Digitise · Develop · Scale</span>
             <h1 className="mt-5 max-w-4xl text-5xl font-black leading-[1.02] tracking-[-.04em] md:text-7xl">
-              Build a business that is ready for the real world.
+              A good business deserves a proper foundation.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-              BuduTech helps entrepreneurs and organisations register, formalise, digitise and grow businesses in Nigeria, the UK and the USA.
+              BuduTech helps Nigerian founders register their businesses, stay compliant, get online, and build the skills and systems to grow. One team, from your first certificate to your next stage.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/get-started" className="rounded-xl bg-brand-blue px-6 py-3.5 text-center font-black text-white">Get Started <ArrowRight className="ml-1 inline" size={18} /></Link>
               <WhatsAppButton message="Hello BuduTech, I want to know which service is right for me." />
             </div>
             <div className="mt-8 flex flex-wrap gap-5 text-sm font-semibold text-slate-600">
-              {["CAC Registered", "Nigeria • UK • USA", "Human support", "Technology-driven"].map((x) => <span key={x} className="inline-flex items-center gap-2"><CheckCircle2 size={17} className="text-brand-blue" />{x}</span>)}
+              {["RC 9626592", "Port Harcourt, Nigeria", "You talk to a person", "Clear prices"].map((x) => <span key={x} className="inline-flex items-center gap-2"><CheckCircle2 size={17} className="text-brand-blue" />{x}</span>)}
             </div>
           </div>
           <div className="relative">
             <div className="rounded-[2rem] bg-brand-ink p-7 text-white shadow-soft">
-              <span className="text-xs font-black uppercase tracking-[.2em] text-brand-yellow">One partner. Multiple stages.</span>
+              <span className="text-xs font-black uppercase tracking-[.2em] text-brand-yellow">Four stages. Start where you are.</span>
               <div className="mt-8 space-y-4">
                 {[
-                  ["01", "Register", "Nigeria, UK or USA"],
-                  ["02", "Formalise", "Compliance and documentation"],
-                  ["03", "Digitise", "Web and business presence"],
-                  ["04", "Scale", "Technology and automation"]
+                  ["01", "Establish", "Register properly, and know what you own"],
+                  ["02", "Digitise", "Get found and get organised online"],
+                  ["03", "Develop", "Practical skills for you and your team"],
+                  ["04", "Scale", "Automation that handles the repeat work"]
                 ].map(([n, t, d]) => (
                   <div key={n} className="flex gap-4 rounded-2xl border border-white/10 p-4">
                     <span className="font-black text-brand-yellow">{n}</span>
@@ -53,15 +53,15 @@ export default function Home() {
         <Container>
           <div className="max-w-2xl">
             <span className="eyebrow">What we do</span>
-            <h2 className="mt-3 text-4xl font-black tracking-tight">Business services built around the journey, not just the transaction.</h2>
-            <p className="mt-4 text-slate-600">From incorporation to digital infrastructure and AI automation, we help you solve the next business problem.</p>
+            <h2 className="mt-3 text-4xl font-black tracking-tight">Most businesses do not fail for lack of effort.</h2>
+            <p className="mt-4 text-slate-600">They stall on paperwork. A name that was never registered. Returns nobody filed. Records living in a notebook. We fix that side of the business, so the work you are good at can move.</p>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {[
-              ["Business Registration", "Nigeria, UK and USA incorporation and setup.", "/services"],
-              ["Compliance", "Annual returns, SCUML and business documentation.", "/services/annual-returns"],
-              ["Digital Business", "Websites and online presence that convert.", "/services/web-development"],
-              ["Technology & AI", "Automation and practical technology systems.", "/services/ai-automation"]
+              ["Corporate Services", "Registration and compliance, done carefully. Business Name from ₦34,999, Limited Company from ₦65,000.", "/services"],
+              ["Digital Solutions", "Websites and systems your customers can trust.", "/services/web-development"],
+              ["Academy", "Training that respects your time. Practical AI and digital skills, in plain language.", "/contact"],
+              ["Digital Products", "Tools and automation built for growing businesses.", "/services/ai-automation"]
             ].map(([title, desc, href]) => (
               <Link href={href} key={title} className="rounded-2xl border border-slate-200 p-6 hover:border-brand-blue hover:shadow-soft">
                 <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-brand-blue"><Sparkles size={20} /></div>
@@ -75,7 +75,7 @@ export default function Home() {
       <section className="section bg-brand-soft">
         <Container>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div><span className="eyebrow">Popular services</span><h2 className="mt-3 text-4xl font-black tracking-tight">Start with what you need today.</h2></div>
+            <div><span className="eyebrow">Popular services</span><h2 className="mt-3 text-4xl font-black tracking-tight">Start with the thing that is blocking you.</h2></div>
             <Link href="/services" className="font-black text-brand-blue">View all services <ArrowRight className="ml-1 inline" size={17} /></Link>
           </div>
           <div className="mt-10 grid gap-5 lg:grid-cols-3">
@@ -88,9 +88,9 @@ export default function Home() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-3">
             {[
-              [ShieldCheck, "Built for trust", "Clear processes, structured documentation and a registered corporate identity."],
-              [Globe2, "Built for expansion", "Start in Nigeria or establish a business presence in the UK or USA."],
-              [Workflow, "Built for growth", "Move beyond registration into digital infrastructure, automation and technology."]
+              [ShieldCheck, "Advice before invoices", "We explain your options before we sell you anything. When a cheaper route is right, we will say so."],
+              [Globe2, "Clear prices, no surprises", "Our service price is shown up front. Official fees are shown separately before you pay."],
+              [Workflow, "Useful after registration", "Compliance, websites, training and automation, from the same team that registered you."]
             ].map(([Icon, title, text]) => {
               const I = Icon as typeof ShieldCheck;
               return <div key={title as string} className="rounded-2xl border border-slate-200 p-7"><I className="text-brand-blue" /><h3 className="mt-5 text-xl font-black">{title as string}</h3><p className="mt-2 leading-7 text-slate-600">{text as string}</p></div>;
