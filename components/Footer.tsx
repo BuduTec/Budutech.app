@@ -39,6 +39,7 @@ export default function Footer() {
               <a className="block hover:text-white" href={site.blogUrl}>Knowledge Hub</a>
               <a className="block hover:text-white" href={site.academyUrl}>Academy</a>
               <Link className="block hover:text-white" href="/resources">Business Resources</Link>
+              <Link className="block hover:text-white" href="/annual-returns">CAC Annual Returns Guide</Link>
               <a className="block hover:text-white" href={`mailto:${site.email}`}>{site.email}</a>
               <a className="block hover:text-white" href={`mailto:${site.complianceEmail}`}>{site.complianceEmail}</a>
               <a className="block hover:text-white" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>
