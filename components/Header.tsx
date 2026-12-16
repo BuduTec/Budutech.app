@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { useState } from "react";
-import { whatsappUrl } from "@/lib/site";
+import { site, whatsappUrl } from "@/lib/site";
 
 const links = [
   { label: "Services", href: "/services" },
@@ -29,6 +29,7 @@ export default function Header() {
           {links.map((link) => (
             <Link key={link.href} href={link.href} className="text-sm font-semibold text-slate-700 hover:text-brand-blue">{link.label}</Link>
           ))}
+          <a href={site.blogUrl} className="text-sm font-semibold text-slate-700 hover:text-brand-blue">Knowledge Hub</a>
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
@@ -47,6 +48,7 @@ export default function Header() {
             {links.map((link) => (
               <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 font-semibold hover:bg-slate-50">{link.label}</Link>
             ))}
+            <a href={site.blogUrl} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 font-semibold hover:bg-slate-50">Knowledge Hub</a>
             <Link href="/contact" onClick={() => setOpen(false)} className="mt-2 rounded-xl bg-brand-blue px-4 py-3 text-center font-bold text-white">Get Started</Link>
           </div>
         </div>
