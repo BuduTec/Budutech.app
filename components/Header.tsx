@@ -8,6 +8,7 @@ import { site, whatsappUrl } from "@/lib/site";
 const links = [
   { label: "Services", href: "/services" },
   { label: "Solutions", href: "/solutions" },
+  { label: "Annual Returns", href: "/annual-returns" },
   { label: "Resources", href: "/resources" },
   { label: "About", href: "/about" }
 ];
