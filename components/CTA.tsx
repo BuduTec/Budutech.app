@@ -8,10 +8,10 @@ export default function CTA() {
       <Container>
         <div className="overflow-hidden rounded-3xl bg-brand-blue px-7 py-12 text-white md:px-14 md:py-16">
           <div className="max-w-3xl">
-            <span className="eyebrow text-white/80">Start properly</span>
-            <h2 className="mt-3 text-3xl font-black tracking-tight md:text-5xl">Your business deserves more than a certificate.</h2>
+            <span className="eyebrow text-white/80">Next step</span>
+            <h2 className="mt-3 text-3xl font-black tracking-tight md:text-5xl">Tell us where your business is. We will tell you the next step.</h2>
             <p className="mt-5 max-w-2xl text-base leading-8 text-blue-50">
-              Whether you are starting in Nigeria, expanding to the UK or USA, or building the technology behind your business, BuduTech can help you take the next step.
+              Starting out, fixing compliance, getting online, or building better systems. Start with one honest conversation.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/get-started" className="rounded-xl bg-white px-6 py-3 text-center font-black text-brand-blue">Get Started</Link>

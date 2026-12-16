@@ -10,7 +10,8 @@ export default function Footer() {
           <div>
             <div className="mb-4 text-xl font-black">BUDUTECH</div>
             <p className="max-w-sm text-sm leading-7 text-slate-300">{site.description}</p>
-            <p className="mt-5 text-sm font-semibold text-slate-300">RC {site.rcNumber}</p>
+            <p className="mt-5 text-sm font-semibold text-slate-300">RC {site.rcNumber} · {site.location}</p>
+            <p className="mt-3 text-sm leading-7 text-slate-300">BuduTech is an independent private company. We are not CAC or any government agency.</p>
           </div>
           <div>
             <h3 className="mb-4 font-bold">Services</h3>
@@ -36,15 +37,17 @@ export default function Footer() {
             <h3 className="mb-4 font-bold">Resources</h3>
             <div className="space-y-3 text-sm text-slate-300">
               <a className="block hover:text-white" href={site.blogUrl}>Knowledge Hub</a>
+              <a className="block hover:text-white" href={site.academyUrl}>Academy</a>
               <Link className="block hover:text-white" href="/resources">Business Resources</Link>
               <a className="block hover:text-white" href={`mailto:${site.email}`}>{site.email}</a>
+              <a className="block hover:text-white" href={`mailto:${site.complianceEmail}`}>{site.complianceEmail}</a>
               <a className="block hover:text-white" href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a>
             </div>
           </div>
         </div>
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 md:flex-row md:justify-between">
           <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
-          <p>Business registration • Compliance • Digital infrastructure • Technology</p>
+          <p>Establish • Digitise • Develop • Scale</p>
         </div>
       </Container>
     </footer>
