@@ -22,7 +22,9 @@ Never expose the service-role key to the browser.
 
 ## Guardrails (do not weaken)
 - BuduTech is not CAC; disclosure stays on page, form and quotations.
-- Proposed BuduTech service fee ₦7,000/filing year, confirmed per quotation.
+- BuduTech service fee ₦7,000/filing year (confirmed by Emmanuel 17 Dec 2026);
+  complex cases confirmed per quotation. Campaign WhatsApp: +234 902 759 1229
+  (site.whatsapp in lib/site.ts, already the live site number).
   Official CAC fees/penalties/status-report costs are NEVER hard-coded or
   published unverified; verify against current assessment, record source + date,
   get client approval before statutory payment.
@@ -43,7 +45,7 @@ Paid verification = deeper filing-history review + official status report where
 required/funded + written assessment, quoted and approved first.
 
 ## Still needed before production launch
-Legal review of explanations/privacy/terms; confirm ₦7,000 fee; confirm
-WhatsApp number for campaign; admin dashboard + staff roles; transactional
+Legal review of explanations/privacy/terms; admin dashboard + staff roles; transactional
 email templates + unsubscribe; quote PDF/payment; case-tracking portal.
-Do not send live marketing or deploy without Emmanuel's approval.
+Fee/WhatsApp confirmed and merge approved by Emmanuel 17 Dec 2026. Do not
+send live marketing without Emmanuel's approval.

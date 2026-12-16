@@ -217,8 +217,8 @@ export default function AnnualReturnsPage() {
           </p>
           <div className="mt-9 grid gap-6 lg:grid-cols-2">
             <div className="overflow-x-auto rounded-3xl bg-white p-7">
-              <h3 className="font-black">Proposed BuduTech service fee</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-500">Subject to confirmation in your quotation. This is BuduTech&apos;s professional fee, not a CAC charge. Complex cases may differ.</p>
+              <h3 className="font-black">BuduTech service fee</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-500">Confirmed at ₦7,000 per filing year. This is BuduTech&apos;s professional fee, not a CAC charge. Complex cases are confirmed in your quotation before work begins.</p>
               <table className="mt-5 w-full text-left">
                 <thead><tr className="border-b border-slate-200"><th className="py-3">Filing years assisted</th><th className="py-3">Service fee</th></tr></thead>
                 <tbody>{[1, 2, 3, 4, 5].map((n) => (
