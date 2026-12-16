@@ -10,7 +10,6 @@ export const metadata: Metadata = {
     template: "%s | BuduTech"
   },
   description: site.description,
-  alternates: { canonical: "/" },
   openGraph: {
     title: "BuduTech | Build Your Business Properly",
     description: site.description,

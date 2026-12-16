@@ -37,6 +37,7 @@ export default function Footer() {
             <h3 className="mb-4 font-bold">Resources</h3>
             <div className="space-y-3 text-sm text-slate-300">
               <a className="block hover:text-white" href={site.blogUrl}>Knowledge Hub</a>
+              <a className="block hover:text-white" href={site.academyUrl}>Academy</a>
               <Link className="block hover:text-white" href="/resources">Business Resources</Link>
               <a className="block hover:text-white" href={`mailto:${site.email}`}>{site.email}</a>
               <a className="block hover:text-white" href={`mailto:${site.complianceEmail}`}>{site.complianceEmail}</a>

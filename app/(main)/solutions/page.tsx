@@ -1,19 +1,20 @@
 import Link from "next/link";
 import Container from "@/components/Container";
 import CTA from "@/components/CTA";
+import { site } from "@/lib/site";
 
 export const metadata = { title: "Solutions", description: "Corporate services, digital solutions, practical training and business tools. Establish, digitise, develop and scale with BuduTech." };
 
 const pillars = [
   ["Corporate Services", "Establish", "The formal side, handled. Registration, annual returns, compliance and the documents banks and clients ask for.", "/services", "See corporate services"],
   ["Digital Solutions", "Digitise", "Look as serious as you are. Websites, business email, and systems your customers can trust.", "/services/web-development", "See digital services"],
-  ["Academy", "Develop", "Skills you will actually use. Practical AI, digital and business training, taught in plain language.", "/contact", "Ask about training"],
+  ["Academy", "Develop", "Skills you will actually use. Practical AI, digital and business training, taught in plain language.", site.academyUrl, "Visit the Academy"],
   ["Digital Products", "Scale", "Tools built from problems we see every week. Automation and products that handle the repeat work.", "/services/ai-automation", "See automation"]
 ];
 
 export default function SolutionsPage() {
   return (
-    <section className="section"><Container>
+    <><section className="section"><Container>
       <span className="eyebrow">Solutions</span>
       <h1 className="mt-3 max-w-4xl text-5xl font-black tracking-tight">One business. Four kinds of help.</h1>
       <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">Registration is where most clients meet us.</p>
@@ -29,6 +30,6 @@ export default function SolutionsPage() {
         ))}
       </div>
       <p className="mt-10 max-w-3xl text-lg leading-8 text-slate-600">You do not need all four. Start with the one that unblocks you.</p>
-    </Container><CTA /></section>
+    </Container></section><CTA /></>
   );
 }

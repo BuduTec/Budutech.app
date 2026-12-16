@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { site, whatsappUrl } from "@/lib/site";
 
@@ -49,7 +49,7 @@ export default function Header() {
               <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 font-semibold hover:bg-slate-50">{link.label}</Link>
             ))}
             <a href={site.blogUrl} onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 font-semibold hover:bg-slate-50">Knowledge Hub</a>
-            <Link href="/contact" onClick={() => setOpen(false)} className="mt-2 rounded-xl bg-brand-blue px-4 py-3 text-center font-bold text-white">Get Started</Link>
+            <Link href="/get-started" onClick={() => setOpen(false)} className="mt-2 rounded-xl bg-brand-blue px-4 py-3 text-center font-bold text-white">Get Started</Link>
           </div>
         </div>
       )}

@@ -5,6 +5,9 @@ import ServiceCard from "@/components/ServiceCard";
 import CTA from "@/components/CTA";
 import { services } from "@/data/services";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import { site } from "@/lib/site";
+
+export const metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   const popular = services.filter((s) => s.popular);
@@ -60,7 +63,7 @@ export default function Home() {
             {[
               ["Corporate Services", "Registration and compliance, done carefully. Business Name from ₦34,999, Limited Company from ₦65,000.", "/services"],
               ["Digital Solutions", "Websites and systems your customers can trust.", "/services/web-development"],
-              ["Academy", "Training that respects your time. Practical AI and digital skills, in plain language.", "/contact"],
+              ["Academy", "Training that respects your time. Practical AI and digital skills, in plain language.", site.academyUrl],
               ["Digital Products", "Tools and automation built for growing businesses.", "/services/ai-automation"]
             ].map(([title, desc, href]) => (
               <Link href={href} key={title} className="rounded-2xl border border-slate-200 p-6 hover:border-brand-blue hover:shadow-soft">

@@ -13,9 +13,13 @@ export const site = {
     process.env.NEXT_PUBLIC_BLOG_URL ||
     "https://blog.budutech.app",
 
+  academyUrl:
+    process.env.NEXT_PUBLIC_ACADEMY_URL ||
+    "https://academy.budutech.app",
+
   whatsapp: "2349027591229",
 
-  phone: "+2349027591229",
+  phone: "+234 902 759 1229",
 
   email:
     process.env.NEXT_PUBLIC_EMAIL ||
