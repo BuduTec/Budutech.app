@@ -102,6 +102,68 @@ export default function Home() {
         </Container>
       </section>
 
+
+      <section className="section bg-brand-ink text-white">
+        <Container>
+          <span className="eyebrow">Who we work with</span>
+          <h2 className="mt-3 max-w-3xl text-4xl font-black tracking-tight">Built around the realities of growing businesses.</h2>
+          <p className="mt-4 max-w-3xl leading-8 text-slate-300">You may be starting out, formalising a business you have run for years, or trying to grow without losing control of the paperwork.</p>
+          <p className="mt-3 max-w-3xl leading-8 text-slate-300">Wherever you are, the next step should be clear. Not confusing. Not expensive for no reason.</p>
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["Aspiring founders", "You have the idea. Now you need the right structure, a name you can own, and honest advice before you spend."],
+              ["New businesses", "You are registered. Next comes compliance, a bank-ready document set, and a presence customers can find."],
+              ["Growing SMEs", "Work is coming in. Your records, website and follow-up need to keep up with it."],
+              ["Organisations", "NGOs, churches and associations that need proper registration, annual returns and orderly records."]
+            ].map(([t,d]) => <div key={t} className="rounded-2xl border border-white/10 p-6"><h3 className="font-black">{t}</h3><p className="mt-2 text-sm leading-6 text-slate-300">{d}</p></div>)}
+          </div>
+        </Container>
+      </section>
+
+      <section className="section">
+        <Container>
+          <span className="eyebrow">How it works</span>
+          <h2 className="mt-3 text-4xl font-black tracking-tight">Simple process. No runaround.</h2>
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              ["1", "Tell us where you are", "A short message is enough. What you do, what you have, and what is blocking you."],
+              ["2", "We explain your options", "The right structure, the real cost, and what official fees apply. Before you commit."],
+              ["3", "You approve everything", "Names, documents and details are checked with you first. Nothing goes in blind."],
+              ["4", "We file, build or train", "Then we stay useful. Compliance reminders, systems, skills and support after delivery."]
+            ].map(([n,t,d]) => <div key={n} className="rounded-2xl border border-slate-200 p-6"><div className="text-sm font-black text-brand-blue">Step {n}</div><h3 className="mt-4 font-black">{t}</h3><p className="mt-2 text-sm leading-6 text-slate-600">{d}</p></div>)}
+          </div>
+          <div className="mt-12 grid gap-5 lg:grid-cols-2">
+            <a href={site.blogUrl} className="rounded-3xl bg-brand-soft p-8 hover:shadow-soft">
+              <span className="eyebrow">Knowledge Hub</span>
+              <h3 className="mt-3 text-2xl font-black">Straight answers, before you pay anyone.</h3>
+              <p className="mt-3 leading-7 text-slate-600">Practical articles on registration, annual returns, compliance and growing a business in Nigeria.</p>
+              <span className="mt-5 inline-block font-black text-brand-blue">Read the blog →</span>
+            </a>
+            <a href={site.academyUrl} className="rounded-3xl bg-brand-soft p-8 hover:shadow-soft">
+              <span className="eyebrow">BuduTech Academy</span>
+              <h3 className="mt-3 text-2xl font-black">Skills you will actually use.</h3>
+              <p className="mt-3 leading-7 text-slate-600">Practical AI and digital skills training for founders and teams, taught in plain language.</p>
+              <span className="mt-5 inline-block font-black text-brand-blue">Visit the Academy →</span>
+            </a>
+          </div>
+        </Container>
+      </section>
+
+      <section className="section bg-brand-soft">
+        <Container>
+          <span className="eyebrow">Questions founders ask</span>
+          <h2 className="mt-3 text-4xl font-black tracking-tight">Before you start.</h2>
+          <div className="mt-10 grid gap-5 lg:grid-cols-2">
+            {[
+              ["Business name or limited company?", "A business name suits many sole traders starting out. A limited company gives separate legal identity, which matters for partners, contracts and investors. We will help you choose honestly."],
+              ["What does registration cost?", "Business Name from ₦34,999. Limited Company from ₦65,000. Official fees are shown separately before you pay, so there are no surprises after."],
+              ["I missed my annual returns. Now what?", "Many good companies show INACTIVE simply because returns were never filed. We check your status first, tell you what is outstanding, then file it."],
+              ["Are you CAC?", "No. BuduTech Services LTD, RC 9626592, is an independent private company in Port Harcourt. CAC is the government commission that approves registrations."]
+            ].map(([q,a]) => <div key={q} className="rounded-2xl border border-slate-200 bg-white p-7"><h3 className="font-black">{q}</h3><p className="mt-2 leading-7 text-slate-600">{a}</p></div>)}
+          </div>
+        </Container>
+      </section>
+
       <CTA />
     </>
   );

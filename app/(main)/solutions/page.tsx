@@ -6,10 +6,10 @@ import { site } from "@/lib/site";
 export const metadata = { title: "Solutions", description: "Corporate services, digital solutions, practical training and business tools. Establish, digitise, develop and scale with BuduTech." };
 
 const pillars = [
-  ["Corporate Services", "Establish", "The formal side, handled. Registration, annual returns, compliance and the documents banks and clients ask for.", "/services", "See corporate services"],
-  ["Digital Solutions", "Digitise", "Look as serious as you are. Websites, business email, and systems your customers can trust.", "/services/web-development", "See digital services"],
-  ["Academy", "Develop", "Skills you will actually use. Practical AI, digital and business training, taught in plain language.", site.academyUrl, "Visit the Academy"],
-  ["Digital Products", "Scale", "Tools built from problems we see every week. Automation and products that handle the repeat work.", "/services/ai-automation", "See automation"]
+  ["Corporate Services", "Establish", "The formal side, handled. Business Name from ₦34,999, Limited Company from ₦65,000, NGO registration, annual returns and the documents banks and clients ask for. We check first, explain the cost, and file carefully.", "/services", "See corporate services"],
+  ["Digital Solutions", "Digitise", "Look as serious as you are. A clean website, professional business email, and simple systems for enquiries, bookings and records. Built so customers can find you, trust you and reach you.", "/services/web-development", "See digital services"],
+  ["Academy", "Develop", "Skills you will actually use. Practical AI, digital and business training for founders and teams, taught in plain language and built around real work, not theory.", site.academyUrl, "Visit the Academy"],
+  ["Digital Products", "Scale", "Tools built from problems we see every week. Enquiry replies, follow-ups, reminders and records handled by simple automation your team can maintain.", "/services/ai-automation", "See automation"]
 ];
 
 export default function SolutionsPage() {

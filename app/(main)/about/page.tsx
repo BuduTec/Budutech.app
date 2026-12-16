@@ -55,6 +55,19 @@ export default function AboutPage() {
             <p className="mt-3 leading-8 text-slate-600">Registration is where most clients meet us. It is rarely where the need ends.</p>
           </div>
         </div>
+
+        <div className="mt-16">
+          <h2 className="text-3xl font-black">Why this matters</h2>
+          <p className="mt-4 max-w-3xl leading-8 text-slate-600">A formal business can open doors an informal one cannot.</p>
+          <p className="mt-3 max-w-3xl leading-8 text-slate-600">A corporate bank account. A contract with a serious client. A tender. A grant application. Each one asks for documents first.</p>
+          <p className="mt-3 max-w-3xl leading-8 text-slate-600">Our work is to make sure those documents exist, are correct, and stay up to date. Then to help you get online, build skills and put systems in place, so growth does not depend on memory and notebooks.</p>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {[["Establish", "Proper registration and compliance from day one."], ["Digitise and develop", "Websites, email, tools and practical training."], ["Scale", "Automation and products for the repeat work."]].map(([t,d]) => (
+              <div key={t} className="rounded-2xl border border-slate-200 p-7"><h3 className="font-black">{t}</h3><p className="mt-2 leading-7 text-slate-600">{d}</p></div>
+            ))}
+          </div>
+          <p className="mt-8 max-w-3xl leading-8 text-slate-600">Questions about registration or compliance? Email {site.email}. For annual returns and status checks, {site.complianceEmail}.</p>
+        </div>
       </Container></section>
       <CTA />
     </>
