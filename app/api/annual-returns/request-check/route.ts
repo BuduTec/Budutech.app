@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "crypto";
+import { sendLeadAlerts } from "@/lib/annual-returns/lead-alerts";
 
 export const runtime = "nodejs";
+// Store insert + awaited email alerts (8s cap each, parallel) must finish
+// inside the function budget, or Vercel can kill it after save / before reply.
+export const maxDuration = 30;
 
 // Best-effort in-memory rate limit (per instance). Durable limiting should be
 // added at the edge/WAF before high-volume campaigns.
@@ -88,6 +92,7 @@ export async function POST(req: Request) {
           Prefer: "return=minimal",
         },
         body: JSON.stringify(lead),
+        signal: AbortSignal.timeout(8_000),
       });
       if (!res.ok) throw new Error(`store ${res.status}`);
     } else if (webhook) {
@@ -95,6 +100,7 @@ export async function POST(req: Request) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(lead),
+        signal: AbortSignal.timeout(8_000),
       });
       if (!res.ok) throw new Error(`webhook ${res.status}`);
     } else {
@@ -110,6 +116,25 @@ export async function POST(req: Request) {
       { status: 502 }
     );
   }
+
+  // Lead is durably saved. Notify the Compliance Desk, and confirm to the
+  // client only if they chose email contact. sendLeadAlerts never throws:
+  // an email failure is logged server-side and must not fail the form or
+  // lose the saved lead.
+  await sendLeadAlerts({
+    reference,
+    companyName,
+    rcNumber,
+    incorporationYear,
+    companyType: lead.company_type,
+    previousReturnsStatus: lead.previous_returns_status,
+    helpWith: lead.help_with,
+    contactMethod,
+    contactDetail,
+    contactName: lead.contact_name,
+    marketingConsent: lead.marketing_consent,
+    utm: lead.utm as Record<string, unknown>,
+  });
 
   return NextResponse.json({ ok: true, reference });
 }

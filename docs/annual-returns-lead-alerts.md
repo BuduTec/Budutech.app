@@ -1,0 +1,38 @@
+# Annual Returns lead alerts
+
+After a lead is saved by `app/api/annual-returns/request-check/route.ts`,
+`lib/annual-returns/lead-alerts.ts` sends:
+
+1. Internal alert to `COMPLIANCE_ALERT_EMAIL` (default
+   compliance@budutech.app), subject `New Annual Returns lead — {reference}`.
+2. Client confirmation, only when the lead chose email contact. WhatsApp
+   leads get no email. Neither email claims a CAC filing status or
+   deadline; the client email states BuduTech is not CAC.
+
+Provider: Sender transactional API, `POST https://api.sender.net/v2/message/send`.
+budutech.app is already authenticated in Sender (SPF/DKIM/DMARC). The lead
+is never added to a Sender marketing list by this code, regardless of
+marketing consent.
+
+## Vercel environment variables (Production)
+
+| Variable | Required | Value |
+| --- | --- | --- |
+| `SENDER_API_TOKEN` | Yes | Sender API access token (Account settings → API access tokens). Secret: set in Vercel only, never in chat or code. |
+| `COMPLIANCE_ALERT_EMAIL` | No | Defaults to compliance@budutech.app |
+| `COMPLIANCE_FROM_EMAIL` | No | Defaults to compliance@budutech.app; must stay on the Sender-verified domain |
+| `COMPLIANCE_FROM_NAME` | No | Defaults to BuduTech Services Limited |
+
+Without `SENDER_API_TOKEN`, leads still save and the form still returns the
+reference; the server log records `not_configured`. Email failure likewise
+never fails the form. Logs carry reference and outcome only, no personal
+data.
+
+## Test after merge + env set
+
+1. Submit a clearly marked TEST lead with email contact: lead saved,
+   internal alert received, client confirmation received.
+2. Submit a TEST lead with WhatsApp contact: lead saved, internal alert
+   received, no client email.
+3. Temporarily unset the token in Preview: lead saved, reference returned,
+   log shows `not_configured`.
