@@ -45,9 +45,26 @@ function env(name: string, fallback: string): string {
   return value ? value : fallback;
 }
 
+// User-supplied fields are single-line values. Strip CR/LF and other control
+// characters so a crafted company/contact name cannot inject fake lines
+// (e.g. a forged "Marketing consent: yes") into the alert email, or break
+// the recipient display name.
+function oneLine(value: string): string {
+  return value.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 function utmSummary(utm: Record<string, unknown>): string {
   const parts = ["utm_source", "utm_medium", "utm_campaign"]
-    .map((key) => (typeof utm[key] === "string" ? (utm[key] as string).trim() : ""))
+    .map((key) => (typeof utm[key] === "string" ? oneLine(utm[key] as string) : ""))
     .filter(Boolean);
   return parts.length ? parts.join(" / ") : "Direct / not captured";
 }
@@ -60,22 +77,30 @@ async function sendEmail(args: {
   toName?: string;
   subject: string;
   text: string;
+  idempotencyKey: string;
 }): Promise<boolean> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
   try {
+    const toName = args.toName ? oneLine(args.toName) : "";
     const res = await fetch(SENDER_ENDPOINT, {
       method: "POST",
       headers: {
         Accept: "application/json",
         "Content-Type": "application/json",
         Authorization: `Bearer ${args.token}`,
+        // Same lead + same email kind retried within an hour sends once.
+        "Idempotency-Key": args.idempotencyKey,
       },
       body: JSON.stringify({
-        from: { email: args.fromEmail, name: args.fromName },
-        to: args.toName ? { email: args.toEmail, name: args.toName } : { email: args.toEmail },
+        from: { email: args.fromEmail, name: oneLine(args.fromName) },
+        to: toName ? { email: args.toEmail, name: toName } : { email: args.toEmail },
         subject: args.subject,
         text: args.text,
+        // HTML part alongside text: some Sender accounts reject text-only
+        // sends. Content is the escaped plain text, nothing user-supplied
+        // is interpreted as markup.
+        html: `<pre style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;white-space:pre-wrap">${escapeHtml(args.text)}</pre>`,
       }),
       signal: controller.signal,
     });
@@ -99,15 +124,15 @@ function internalText(lead: LeadAlertInput): string {
   return [
     "A new annual-returns check request was submitted on budutech.app.",
     "",
-    `Reference: ${lead.reference}`,
-    `Company: ${lead.companyName}`,
-    `RC number: ${lead.rcNumber}`,
+    `Reference: ${oneLine(lead.reference)}`,
+    `Company: ${oneLine(lead.companyName)}`,
+    `RC number: ${oneLine(lead.rcNumber)}`,
     `Year of incorporation: ${lead.incorporationYear}`,
-    `Company type: ${lead.companyType}`,
-    `Filed before: ${lead.previousReturnsStatus}`,
-    `Help with: ${lead.helpWith}`,
-    `Preferred contact: ${lead.contactMethod} — ${lead.contactDetail}`,
-    `Contact name: ${lead.contactName || "Not given"}`,
+    `Company type: ${oneLine(lead.companyType)}`,
+    `Filed before: ${oneLine(lead.previousReturnsStatus)}`,
+    `Help with: ${oneLine(lead.helpWith)}`,
+    `Preferred contact: ${lead.contactMethod} — ${oneLine(lead.contactDetail)}`,
+    `Contact name: ${lead.contactName ? oneLine(lead.contactName) : "Not given"}`,
     `Marketing consent: ${lead.marketingConsent ? "yes" : "no"}`,
     `Source: ${utmSummary(lead.utm)}`,
     "",
@@ -124,7 +149,7 @@ function clientText(lead: LeadAlertInput): string {
     "Thank you for contacting BuduTech Services Limited.",
     "",
     "We have received your request for a preliminary annual-returns check for",
-    `${lead.companyName}. Your reference is ${lead.reference}.`,
+    `${oneLine(lead.companyName)}. Your reference is ${oneLine(lead.reference)}.`,
     "",
     "We will review the details you provided and contact you on the channel",
     "you chose. This preliminary check does not confirm your company's CAC",
@@ -165,8 +190,9 @@ export async function sendLeadAlerts(lead: LeadAlertInput): Promise<LeadAlertRes
       fromEmail,
       fromName,
       toEmail: alertEmail,
-      subject: `New Annual Returns lead — ${lead.reference}`,
+      subject: `New Annual Returns lead — ${oneLine(lead.reference)}`,
       text: internalText(lead),
+      idempotencyKey: `annual-returns-internal-${lead.reference}`,
     }),
   ];
   if (clientApplicable) {
@@ -177,8 +203,9 @@ export async function sendLeadAlerts(lead: LeadAlertInput): Promise<LeadAlertRes
         fromName,
         toEmail: lead.contactDetail,
         toName: lead.contactName || undefined,
-        subject: `We received your annual-returns check request — ${lead.reference}`,
+        subject: `We received your annual-returns check request — ${oneLine(lead.reference)}`,
         text: clientText(lead),
+        idempotencyKey: `annual-returns-client-${lead.reference}`,
       }),
     );
   }
