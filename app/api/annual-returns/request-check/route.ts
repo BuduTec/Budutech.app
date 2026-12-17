@@ -3,6 +3,9 @@ import { randomUUID } from "crypto";
 import { sendLeadAlerts } from "@/lib/annual-returns/lead-alerts";
 
 export const runtime = "nodejs";
+// Store insert + awaited email alerts (8s cap each, parallel) must finish
+// inside the function budget, or Vercel can kill it after save / before reply.
+export const maxDuration = 30;
 
 // Best-effort in-memory rate limit (per instance). Durable limiting should be
 // added at the edge/WAF before high-volume campaigns.
@@ -89,6 +92,7 @@ export async function POST(req: Request) {
           Prefer: "return=minimal",
         },
         body: JSON.stringify(lead),
+        signal: AbortSignal.timeout(8_000),
       });
       if (!res.ok) throw new Error(`store ${res.status}`);
     } else if (webhook) {
@@ -96,6 +100,7 @@ export async function POST(req: Request) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(lead),
+        signal: AbortSignal.timeout(8_000),
       });
       if (!res.ok) throw new Error(`webhook ${res.status}`);
     } else {
