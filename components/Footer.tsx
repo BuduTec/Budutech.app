@@ -19,7 +19,7 @@ export default function Footer() {
               <Link className="block hover:text-white" href="/services">All Services</Link>
               <Link className="block hover:text-white" href="/services/business-name-registration">Nigeria Registration</Link>
               <Link className="block hover:text-white" href="/services/uk-company-registration">UK Company Registration</Link>
-              <Link className="block hover:text-white" href="/services/us-company-registration">US Company Registration</Link>
+              <Link className="block hover:text-white" href="/services/us-llc-registration">US LLC Registration</Link>
               <Link className="block hover:text-white" href="/services/ai-automation">AI Automation</Link>
             </div>
           </div>

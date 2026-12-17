@@ -17,11 +17,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const service = services.find((s) => s.slug === slug);
   if (!service) return {};
+  const url = `${site.url}/services/${service.slug}`;
   return {
     title: service.title,
     description: service.description,
-    alternates: { canonical: `/services/${service.slug}` },
-    openGraph: { title: service.title, description: service.description, url: `${site.url}/services/${service.slug}`, type: "website" }
+    alternates: { canonical: url },
+    robots: { index: true, follow: true },
+    openGraph: { title: service.title, description: service.description, url, siteName: site.shortName, type: "website" },
+    twitter: { card: "summary_large_image", title: service.title, description: service.description }
   };
 }
 
@@ -30,14 +33,34 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const service = services.find((s) => s.slug === slug);
   if (!service) notFound();
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: service.title,
-    description: service.description,
-    provider: { "@type": "Organization", name: site.name, url: site.url },
-    areaServed: service.region
-  };
+  const url = `${site.url}/services/${service.slug}`;
+  const schema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: service.title,
+      description: service.description,
+      url,
+      serviceType: service.category,
+      provider: { "@type": "Organization", name: "BuduTech Services Limited", url: site.url, identifier: `RC ${site.rcNumber}`, email: site.email },
+      areaServed: service.region,
+      audience: { "@type": "Audience", audienceType: service.audience }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+        { "@type": "ListItem", position: 2, name: "Services", item: `${site.url}/services` },
+        { "@type": "ListItem", position: 3, name: service.shortTitle, item: url }
+      ]
+    },
+    ...(service.faqs.length > 0 ? [{
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: service.faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } }))
+    }] : [])
+  ];
 
   return (
     <>
@@ -73,7 +96,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <p className="mt-3 text-sm leading-6 text-slate-600">Final pricing may depend on the exact requirements and jurisdiction. Request a current quote before payment.</p>
               <Link href="/get-started" className="mt-6 block rounded-xl bg-brand-blue px-5 py-3 text-center font-black text-white">Get a quote</Link>
             </div>
-            {slug === "ngo-incorporated-trustees" && (
+            {slug === "ngo-church-association-registration" && (
               <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-soft">
                 <Image 
                   src="/IMG-20260813-WA0006.jpg" 

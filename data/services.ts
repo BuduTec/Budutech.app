@@ -32,14 +32,14 @@ export const services: Service[] = [
     ]
   },
   {
-    slug: "limited-company-registration",
-    title: "Limited Company Registration in Nigeria",
-    shortTitle: "Limited Company Registration",
+    slug: "limited-liability-company-registration",
+    title: "Limited Liability Company Registration in Nigeria",
+    shortTitle: "Limited Liability Company Registration",
     region: "Nigeria",
     category: "Business Registration",
     description: "Register a Nigerian limited liability company and establish a stronger corporate structure for growth, contracts and credibility.",
     audience: "Founders, startups, SMEs and organisations that need a corporate structure.",
-    price: "From ₦65,000",
+    price: "₦65,000 Basic · ₦84,999 Premium",
     popular: true,
     includes: ["Certificate of Incorporation", "Certified Status Report", "Memorandum & Articles of Association (MEMART)", "Tax Identification Number (TIN)", "Business Grants Alert Access"],
     process: ["Select company structure", "Provide shareholder/director information", "Prepare and file documents", "Receive company documents"],
@@ -48,14 +48,14 @@ export const services: Service[] = [
     ]
   },
   {
-    slug: "ngo-incorporated-trustees",
-    title: "NGO / Incorporated Trustees Registration",
+    slug: "ngo-church-association-registration",
+    title: "NGO, Church & Association Registration in Nigeria",
     shortTitle: "NGO Registration",
     region: "Nigeria",
     category: "Business Registration",
     description: "Set up an organisation through the appropriate incorporated trustees process with structured guidance from start to finish.",
     audience: "Founders of NGOs, associations, faith-based organisations and community organisations.",
-    price: "From ₦130,000",
+    price: "₦130,000 Basic · ₦180,000 Premium",
     includes: ["Name Availability Search", "CAC Registration Processing", "Certificate of Incorporation", "Certified Constitution", "Certified Trustees Documentation", "Registration Guidance", "Tax Identification Number (TIN)", "Newspaper Publication"],
     process: ["Discuss your organisation", "Prepare trustees and objectives", "Prepare required publications/documents", "Submit and monitor the process"],
     faqs: []
@@ -77,12 +77,12 @@ export const services: Service[] = [
     ]
   },
   {
-    slug: "us-company-registration",
-    title: "US Company Registration",
-    shortTitle: "US Company Registration",
+    slug: "us-llc-registration",
+    title: "US LLC Registration for Non-US Residents",
+    shortTitle: "US LLC Registration",
     region: "United States",
     category: "International Incorporation",
-    description: "Explore US company formation options for international founders who want to establish a US business presence.",
+    description: "Explore US LLC formation options for international founders who want to establish a US business presence.",
     audience: "African founders, international entrepreneurs, digital businesses and startups.",
     price: "Custom quote",
     popular: true,
