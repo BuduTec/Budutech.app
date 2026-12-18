@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 type Lead = { id: string; reference_code: string; company_name: string; rc_number: string; incorporation_year: number; email: string | null; phone: string | null; lead_source: string; lead_status: string; assigned_to: string | null; internal_notes: string | null; next_action: string | null; next_action_at: string | null; created_at: string; };
 const LABELS: Record<string,string> = { new:"New", contacted:"Contacted", reviewing:"Reviewing", quoted:"Quoted", approved:"Approved", filing:"Filing", completed:"Completed", lost:"Lost", suppressed:"Suppressed" };
 const BADGE: Record<string,string> = { new:"bg-emerald-100 text-emerald-800 ring-emerald-200", contacted:"bg-sky-100 text-sky-800 ring-sky-200", reviewing:"bg-amber-100 text-amber-800 ring-amber-200", quoted:"bg-violet-100 text-violet-800 ring-violet-200", approved:"bg-teal-100 text-teal-800 ring-teal-200", filing:"bg-indigo-100 text-indigo-800 ring-indigo-200", completed:"bg-green-600 text-white ring-green-600", lost:"bg-rose-100 text-rose-800 ring-rose-200", suppressed:"bg-slate-200 text-slate-700 ring-slate-300" };
@@ -11,7 +12,7 @@ const fieldLabel = "mb-1.5 block text-[11px] font-extrabold uppercase tracking-w
 function Logo(){ return (/* eslint-disable-next-line @next/next/no-img-element */<img src="/brand/budutech-logo-lockup-white-480.png" alt="BuduTech Services LTD, RC 9626592" width={480} height={85} className="h-11 w-auto max-w-[220px] object-contain sm:h-12" />); }
 
 export default function AdminClient({ leads, stages, authed, error, activeStage }: { leads: Lead[]; stages: string[]; authed: boolean; error?: string; activeStage?: string; }) {
-  const [pw,setPw]=useState(""); const [msg,setMsg]=useState(error||""); const [query,setQuery]=useState("");
+  const [pw,setPw]=useState(""); const [showPw,setShowPw]=useState(false); const [msg,setMsg]=useState(error||""); const [query,setQuery]=useState("");
   async function login(e:React.FormEvent){ e.preventDefault(); const r=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:pw})}); if(r.ok) location.reload(); else setMsg(r.status===429?"Too many attempts. Try again later.":"Invalid credentials."); }
   async function logout(){ await fetch("/api/admin/logout",{method:"POST"}).catch(()=>null); location.reload(); }
   const counts=useMemo(()=>{ const c:Record<string,number>={}; for(const l of leads) c[l.lead_status]=(c[l.lead_status]||0)+1; return c; },[leads]);
@@ -25,8 +26,17 @@ export default function AdminClient({ leads, stages, authed, error, activeStage 
           <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">Compliance CRM</h1>
           <p className="mt-2 text-sm leading-6 text-slate-600">Admin only. No customer data is shown before sign-in.</p>
           <form onSubmit={login} className="mt-6 space-y-4">
-            <label className="block"><span className={fieldLabel}>Admin password</span>
-              <input type="password" value={pw} onChange={e=>setPw(e.target.value)} placeholder="Admin password" autoComplete="current-password" className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100" /></label>
+            <div>
+              <label htmlFor="admin-password" className={fieldLabel}>Admin password</label>
+              <div className="relative">
+                <input id="admin-password" type={showPw?"text":"password"} value={pw} onChange={e=>setPw(e.target.value)} placeholder="Admin password" autoComplete="current-password" className="w-full rounded-xl border border-slate-300 py-3 pl-4 pr-24 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100" />
+                <button type="button" onClick={()=>setShowPw(s=>!s)} aria-pressed={showPw} aria-label={showPw?"Hide password":"Show password"} className="absolute inset-y-1 right-1 inline-flex min-w-[76px] items-center justify-center gap-1.5 rounded-lg px-3 text-sm font-bold text-[#0b1f4a] transition hover:bg-emerald-50 focus:outline-none focus:ring-4 focus:ring-emerald-100">
+                  {showPw?<EyeOff size={18} aria-hidden="true" />:<Eye size={18} aria-hidden="true" />}
+                  {showPw?"Hide":"Show"}
+                </button>
+              </div>
+              <p className="mt-2 text-xs leading-5 text-slate-500">Tap Show to check what you typed before signing in.</p>
+            </div>
             <button type="submit" className="w-full rounded-xl bg-emerald-600 px-5 py-3.5 font-bold text-white shadow-lg shadow-emerald-600/25 transition hover:bg-emerald-700">Sign in to dashboard</button>
           </form>
           {msg && <p role="alert" className="mt-4 rounded-xl bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700">{msg}</p>}
