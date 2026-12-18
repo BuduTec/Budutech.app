@@ -20,8 +20,27 @@
 --     where consent_type not in ('service_request','marketing_email',
 --       'marketing_whatsapp','reminder','whatsapp_contact',
 --       'reminder_email_only');
-alter table public.consent_records
-  drop constraint if exists consent_records_consent_type_check;
+-- Drop whatever check constraint currently governs consent_type, by
+-- inspection rather than assumed name: if the live table was created by a
+-- variant script with a different constraint name, dropping only the
+-- default name would no-op and the old check would keep rejecting the
+-- new types alongside the widened one.
+do $$
+declare c record;
+begin
+  for c in
+    select con.conname
+    from pg_constraint con
+    join pg_class rel on rel.oid = con.conrelid
+    join pg_namespace nsp on nsp.oid = rel.relnamespace
+    where nsp.nspname = 'public'
+      and rel.relname = 'consent_records'
+      and con.contype = 'c'
+      and pg_get_constraintdef(con.oid) ilike '%consent_type%'
+  loop
+    execute format('alter table public.consent_records drop constraint %I', c.conname);
+  end loop;
+end $$;
 alter table public.consent_records
   add constraint consent_records_consent_type_check
   check (consent_type in ('service_request','marketing_email',
