@@ -29,6 +29,9 @@ export interface LeadAlertInput {
   contactDetail: string;
   contactName: string | null;
   marketingConsent: boolean;
+  phone?: string | null;
+  callMe?: boolean;
+  sourceLabel?: string;
   utm: Record<string, unknown>;
 }
 
@@ -122,7 +125,8 @@ async function sendEmail(args: {
 
 function internalText(lead: LeadAlertInput): string {
   return [
-    "A new annual-returns check request was submitted on budutech.app.",
+    "A new annual-returns request was submitted on budutech.app.",
+    ...(lead.sourceLabel ? [`Source detail: ${oneLine(lead.sourceLabel)}`] : []),
     "",
     `Reference: ${oneLine(lead.reference)}`,
     `Company: ${oneLine(lead.companyName)}`,
@@ -132,12 +136,14 @@ function internalText(lead: LeadAlertInput): string {
     `Filed before: ${oneLine(lead.previousReturnsStatus)}`,
     `Help with: ${oneLine(lead.helpWith)}`,
     `Preferred contact: ${lead.contactMethod} — ${oneLine(lead.contactDetail)}`,
+    `Phone: ${lead.phone ? oneLine(lead.phone) : "Not given"}${lead.callMe ? " — PLEASE CALL" : ""}`,
     `Contact name: ${lead.contactName ? oneLine(lead.contactName) : "Not given"}`,
     `Marketing consent: ${lead.marketingConsent ? "yes" : "no"}`,
     `Source: ${utmSummary(lead.utm)}`,
     "",
-    "Next step: review the company individually before any status claim,",
-    "quotation, or filing. BuduTech service fee is ₦7,000 per filing year;",
+    "Next step: move this company to Interested in the CAC Hub, then review",
+    "it individually before any status claim, quotation, or filing.",
+    "BuduTech service fee is ₦7,000 per filing year;",
     "official CAC charges are separate and must be verified per company.",
   ].join("\n");
 }
