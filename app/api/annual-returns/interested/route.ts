@@ -6,7 +6,6 @@ import { verifyInterestToken } from "@/lib/annual-returns/interest-token";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
-// Best-effort in-memory rate limit (per instance), same as request-check.
 const hits = new Map<string, number[]>();
 function rateLimited(ip: string) {
   const now = Date.now();
@@ -18,6 +17,11 @@ function rateLimited(ip: string) {
 
 const clean = (v: unknown, max = 200) =>
   typeof v === "string" ? v.trim().slice(0, max) : "";
+
+// January reminder for the 2025 cohort: first Monday of January 2027,
+// 09:00 Africa/Lagos (UTC+1). Recorded pending; ops sends it, no auto-send
+// is claimed here.
+const JANUARY_REMINDER_AT = "2027-01-04T08:00:00.000Z";
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
@@ -35,19 +39,24 @@ export async function POST(req: Request) {
   if (body.serviceConsent !== true)
     return NextResponse.json({ error: "Please tick the consent box so we can contact you." }, { status: 400 });
 
+  // WhatsApp number is compulsory (ChatGPT original idea, Emmanuel 18 Dec).
   const phone = clean(body.phone, 40);
-  const callMe = body.callMe === true;
-  if (phone && phone.replace(/\D/g, "").length < 10)
-    return NextResponse.json({ error: "Please enter a valid phone number, or leave it blank." }, { status: 400 });
-  if (callMe && !phone)
-    return NextResponse.json({ error: "You asked us to call you — please enter a phone number." }, { status: 400 });
+  const digits = phone.replace(/\D/g, "");
+  if (digits.length < 10 || digits.length > 15)
+    return NextResponse.json(
+      { error: "Please enter a valid WhatsApp number — it is required so we can reach you." },
+      { status: 400 },
+    );
+  const notes = clean(body.notes, 1000);
+  const reminder = payload.intent === "january_reminder";
+  const leadSource = reminder ? "cac_email_january_reminder" : "cac_email_interested";
 
   const supabaseUrl = process.env.SUPABASE_URL;
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!supabaseUrl || !serviceKey)
     return NextResponse.json(
       { error: "Online confirmation is not configured yet. Please contact compliance@budutech.app or WhatsApp +234 902 759 1229." },
-      { status: 503 }
+      { status: 503 },
     );
   const base = supabaseUrl.replace(/\/$/, "");
   const headers = {
@@ -56,27 +65,22 @@ export async function POST(req: Request) {
     "Content-Type": "application/json",
   };
 
-  // Dedupe: re-clicking the email button must not create a second lead or
-  // re-send alerts for the same company from this campaign.
   try {
     const q = new URLSearchParams({
       select: "reference_code",
       rc_number: `eq.${payload.rcNumber}`,
-      lead_source: "eq.cac_email_interested",
+      lead_source: `eq.${leadSource}`,
       limit: "1",
     });
     const existing = await fetch(`${base}/rest/v1/compliance_leads?${q}`, {
-      headers,
-      signal: AbortSignal.timeout(8_000),
+      headers, signal: AbortSignal.timeout(8_000),
     });
     if (existing.ok) {
       const rows = await existing.json().catch(() => []);
       if (Array.isArray(rows) && rows[0]?.reference_code)
         return NextResponse.json({ ok: true, alreadyRecorded: true, reference: rows[0].reference_code });
     }
-  } catch {
-    // Dedupe check is best-effort; insert below still protects the lead.
-  }
+  } catch { /* best-effort dedupe */ }
 
   const reference = `AR-${randomUUID().slice(0, 8).toUpperCase()}`;
   const lead = {
@@ -84,45 +88,93 @@ export async function POST(req: Request) {
     company_name: payload.companyName,
     rc_number: payload.rcNumber,
     incorporation_year: payload.registrationYear,
+    incorporation_date: payload.registrationDate,
     company_type: "unsure",
     previous_returns_status: "unsure",
     help_with: "annual_returns",
-    preferred_contact_channel: callMe && phone ? "whatsapp" : "email",
+    preferred_contact_channel: "whatsapp",
     contact_name: null,
     email: payload.email,
-    phone: phone || null,
-    lead_source: "cac_email_interested",
+    phone,
+    lead_source: leadSource,
     campaign_name: "cac_annual_returns_email",
+    campaign_segment: reminder ? "2025_january_reminder" : `${payload.registrationYear}_interested`,
     lead_status: "new",
     service_consent: true,
     marketing_consent: false,
-    consent_text_version: "annual-returns-interested-v1-2026-12-18",
-    utm: { utm_source: "sender", utm_medium: "email", utm_campaign: "cac_annual_returns", call_me: callMe },
+    consent_text_version: "annual-returns-interested-v2-2026-12-18",
+    utm: {
+      utm_source: "sender", utm_medium: "email", utm_campaign: "cac_annual_returns",
+      intent: payload.intent, notes: notes || null,
+      ...(reminder ? { reminder_scheduled_for: JANUARY_REMINDER_AT } : {}),
+    },
     created_at: new Date().toISOString(),
   };
 
+  let leadId: string | null = null;
   try {
     const res = await fetch(`${base}/rest/v1/compliance_leads`, {
       method: "POST",
-      headers: { ...headers, Prefer: "return=minimal" },
+      headers: { ...headers, Prefer: "return=representation" },
       body: JSON.stringify(lead),
       signal: AbortSignal.timeout(8_000),
     });
     if (!res.ok) throw new Error(`store ${res.status}`);
+    const rows = await res.json().catch(() => []);
+    if (Array.isArray(rows) && typeof rows[0]?.id === "string") leadId = rows[0].id;
   } catch {
     return NextResponse.json(
       { error: "This could not be processed right now. Please contact compliance@budutech.app." },
-      { status: 502 }
+      { status: 502 },
     );
   }
 
-  // Internal alert to compliance@budutech.app + client confirmation email.
-  // Never throws; a saved lead is not lost because email failed.
+  // Consent + January reminder records (best-effort; lead already saved).
+  if (leadId) {
+    try {
+      await fetch(`${base}/rest/v1/consent_records`, {
+        method: "POST",
+        headers: { ...headers, Prefer: "return=minimal" },
+        body: JSON.stringify([
+          {
+            lead_id: leadId, consent_type: "service_request", is_granted: true,
+            consent_text_version: lead.consent_text_version,
+            source_page: "/annual-returns/interested",
+          },
+          ...(reminder
+            ? [{
+                lead_id: leadId, consent_type: "reminder", is_granted: true,
+                consent_text_version: lead.consent_text_version,
+                source_page: "/annual-returns/interested",
+              }]
+            : []),
+        ]),
+        signal: AbortSignal.timeout(8_000),
+      });
+      if (reminder) {
+        await fetch(`${base}/rest/v1/compliance_reminders`, {
+          method: "POST",
+          headers: { ...headers, Prefer: "return=minimal" },
+          body: JSON.stringify({
+            lead_id: leadId,
+            reminder_type: "january_annual_returns",
+            scheduled_for: JANUARY_REMINDER_AT,
+            reminder_status: "pending",
+          }),
+          signal: AbortSignal.timeout(8_000),
+        });
+      }
+    } catch {
+      console.error(`[interested] consent/reminder record failed for ${reference}`);
+    }
+  }
+
   await sendLeadAlerts({
     reference,
     companyName: payload.companyName,
     rcNumber: payload.rcNumber,
     incorporationYear: payload.registrationYear,
+    registrationDate: payload.registrationDate,
     companyType: lead.company_type,
     previousReturnsStatus: lead.previous_returns_status,
     helpWith: lead.help_with,
@@ -130,20 +182,23 @@ export async function POST(req: Request) {
     contactDetail: payload.email,
     contactName: null,
     marketingConsent: false,
-    phone: phone || null,
-    callMe,
-    sourceLabel: "CAC email — I'm interested button",
+    phone,
+    callMe: !reminder,
+    notes: notes || null,
+    intent: payload.intent,
+    sourceLabel: reminder
+      ? "CAC email — Remind me in January button (2025 cohort)"
+      : "CAC email — I'm interested button",
     utm: lead.utm,
   });
 
-  // Optional automation hook (e.g. Hub/CRM sync). Fire-and-forget with cap.
   const webhook = process.env.INTEREST_WEBHOOK_URL;
   if (webhook) {
     try {
       await fetch(webhook, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ event: "cac_interested", ...lead }),
+        body: JSON.stringify({ event: reminder ? "cac_january_reminder" : "cac_interested", ...lead }),
         signal: AbortSignal.timeout(5_000),
       });
     } catch {

@@ -1,18 +1,18 @@
 <!-- Sender template: CAC annual returns, personalized (Emmanuel ChatGPT draft, 18 Dec 2026).
      From: BuduTech Services Limited <compliance@budutech.app>
      Subject: {{company_name}}: YOUR COMPANY REGISTRATION IS NOT THE END OF YOUR CAC OBLIGATIONS
-     Merge fields per recipient: company_name, rc_number, registration_year,
-     interested_url (signed, unique), read_more_url.
+     Merge fields: company_name, rc_number, registration_year, registration_date_display,
+     cta_label (I'm interested for 2024 / Remind me in January for 2025), cta_url (signed), read_more_url.
      Emmanuel confirmed 18 Dec 2026: ₦7,000/year service charge KEEP. Target 2024 cohort FIRST.
      Keep Sender's unsubscribe footer. Do not send without Emmanuel approval. -->
 <div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1f2937;max-width:600px;margin:0 auto;padding:24px">
   <p>Hello,</p>
 
-  <p><strong>{{company_name}}</strong> (RC {{rc_number}}), registered in {{registration_year}}.</p>
+  <p><strong>{{company_name}}</strong> (RC {{rc_number}}), registered on {{registration_date_display}}.</p>
 
   <h1 style="font-size:24px;line-height:1.3;color:#111827">YOUR COMPANY REGISTRATION IS NOT THE END OF YOUR CAC OBLIGATIONS.</h1>
 
-  <p>You registered in 2024. Congratulations!</p>
+  <p>You registered on {{registration_date_display}}. Congratulations!</p>
 
   <p>But here's something you should know as you build your business.</p>
 
@@ -32,7 +32,7 @@
 
   <p>Annual returns are not the same as tax returns. They are separate compliance obligations.</p>
 
-  <p>Because you registered in 2024, an annual return may now be due, depending on your exact registration date and filing history. We have not verified your filing status, and this email does not say you are overdue — that check is individual, company by company.</p>
+  <p>Depending on your exact registration date and filing history, an annual return may now be due (2024 cohort) or approaching (2025 cohort). We have not verified your filing status, and this email does not say you are overdue — that check is individual, company by company.</p>
 
   <p>Don't wait until you need an important corporate document before thinking about compliance.</p>
 
@@ -43,12 +43,12 @@
   <p>Learn what annual returns mean, when to file, what documents you need and how BuduTech can assist.</p>
 
   <p style="margin:28px 0 12px">
-    <a href="{{interested_url}}" style="display:inline-block;background:#1d4ed8;color:#ffffff;text-decoration:none;font-weight:bold;padding:14px 28px;border-radius:12px">I'm interested</a>
+    <a href="{{cta_url}}" style="display:inline-block;background:#1d4ed8;color:#ffffff;text-decoration:none;font-weight:bold;padding:14px 28px;border-radius:12px">{{cta_label}}</a>
     &nbsp;
     <a href="{{read_more_url}}" style="display:inline-block;background:#ffffff;color:#1d4ed8;text-decoration:none;font-weight:bold;padding:13px 27px;border:2px solid #1d4ed8;border-radius:12px">Read more / Visit guide</a>
   </p>
 
-  <p style="font-size:14px;color:#4b5563">One click on <strong>I'm interested</strong> confirms your interest — no long form. You can add a phone number there if you would like us to call you.</p>
+  <p style="font-size:14px;color:#4b5563">Click <strong>{{cta_label}}</strong> and leave your WhatsApp number (required) so we can reach you. Notes are optional. 2024 companies: we review you now. 2025 companies: we remind you in January.</p>
 
   <p style="font-size:14px;color:#4b5563">BuduTech service charge: <strong>₦7,000 per year</strong>. Official CAC charges are separate and confirmed with you before any filing.</p>
 

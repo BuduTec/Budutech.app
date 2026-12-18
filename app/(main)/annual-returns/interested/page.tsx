@@ -33,6 +33,8 @@ export default async function InterestedPage({
               companyName={payload.companyName}
               rcNumber={payload.rcNumber}
               registrationYear={payload.registrationYear}
+              registrationDate={payload.registrationDate}
+              intent={payload.intent}
             />
           ) : (
             <div className="rounded-3xl border border-slate-200 bg-white p-6 leading-8 shadow-soft md:p-8">

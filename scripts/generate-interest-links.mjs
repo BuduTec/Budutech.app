@@ -1,13 +1,10 @@
 #!/usr/bin/env node
-// Generate signed per-company "I'm interested" links for Sender import.
-//
-// Usage:
-//   INTEREST_LINK_SECRET=<same secret as Vercel> \
-//     node scripts/generate-interest-links.mjs input.csv output.csv
-//
-// Input CSV columns: email,company_name,rc_number,registration_date
-// Output adds: registration_year, interested_url, read_more_url
-// Never commit the secret or the output CSV (it contains recipient emails).
+// Generate signed per-company CAC email links for Sender import.
+// 2024 (and earlier) cohort: intent=interested, CTA "I'm interested".
+// 2025 cohort: intent=january_reminder, CTA "Remind me in January".
+// Usage: INTEREST_LINK_SECRET=<Vercel secret> node scripts/generate-interest-links.mjs in.csv out.csv
+// Input: email,company_name,rc_number,registration_date
+// Output adds: registration_year,registration_date_display,cta_label,cta_url,interested_url,read_more_url
 import { createHmac } from "crypto";
 import { readFileSync, writeFileSync } from "fs";
 
@@ -53,22 +50,31 @@ for (const col of ["email", "company_name", "rc_number", "registration_date"]) {
   if (!(col in idx)) { console.error(`Missing column: ${col}`); process.exit(1); }
 }
 
-const exp = Math.floor(Date.now() / 1000) + 90 * 24 * 3600; // 90 days
-const out = [[...header, "registration_year", "interested_url", "read_more_url"]];
+const exp = Math.floor(Date.now() / 1000) + 90 * 24 * 3600;
+const out = [[...header, "registration_year", "registration_date_display", "cta_label", "cta_url", "interested_url", "read_more_url"]];
 let skipped = 0;
 for (const row of rows.slice(1)) {
   const email = (row[idx.email] || "").trim().toLowerCase();
   const companyName = (row[idx.company_name] || "").trim();
   const rcNumber = (row[idx.rc_number] || "").trim();
-  const year = Number((row[idx.registration_date] || "").slice(0, 4));
+  const registrationDate = (row[idx.registration_date] || "").trim().slice(0, 10);
+  const year = Number(registrationDate.slice(0, 4));
   if (!email || !companyName || !rcNumber || !year) { skipped++; continue; }
+  const intent = year === 2025 ? "january_reminder" : "interested";
+  const ctaLabel = intent === "january_reminder" ? "Remind me in January" : "I'm interested";
+  const display = /^\d{4}-\d{2}-\d{2}$/.test(registrationDate)
+    ? new Date(`${registrationDate}T00:00:00Z`).toLocaleDateString("en-GB", {
+        day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+      })
+    : String(year);
   const data = Buffer.from(JSON.stringify({
-    companyName, rcNumber, registrationYear: year, email, exp,
+    companyName, rcNumber, registrationYear: year,
+    registrationDate: /^\d{4}-\d{2}-\d{2}$/.test(registrationDate) ? registrationDate : null,
+    email, intent, exp,
   })).toString("base64url");
   const sig = createHmac("sha256", secret).update(data).digest("base64url");
-  out.push([...row, String(year),
-    `https://budutech.app/annual-returns/interested?t=${data}.${sig}`,
-    "https://budutech.app/annual-returns"]);
+  const url = `https://budutech.app/annual-returns/interested?t=${data}.${sig}`;
+  out.push([...row, String(year), display, ctaLabel, url, url, "https://budutech.app/annual-returns"]);
 }
 writeFileSync(output, out.map((r) => r.map(csvCell).join(",")).join("\n") + "\n");
 console.log(`Wrote ${out.length - 1} rows to ${output} (${skipped} skipped). Links expire in 90 days.`);

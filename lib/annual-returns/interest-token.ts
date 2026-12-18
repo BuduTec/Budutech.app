@@ -1,18 +1,20 @@
-// Signed per-company "I'm interested" links for CAC annual-returns email.
-//
-// Token format: base64url(JSON payload) + "." + base64url(HMAC-SHA256)
-// Payload: { companyName, rcNumber, registrationYear, email, exp }
-// The secret (INTEREST_LINK_SECRET) must be identical in Vercel and in the
-// offline link generator (scripts/generate-interest-links.mjs). It is never
-// sent to the browser; verification happens server-side only.
+// Signed per-company CAC annual-returns email links.
+// Payload: { companyName, rcNumber, registrationYear, registrationDate,
+//            email, intent, exp }
+// intent: "interested" (2024 cohort first) or "january_reminder" (2025).
+// Secret INTEREST_LINK_SECRET identical in Vercel + link generator.
 import { createHmac, timingSafeEqual } from "crypto";
+
+export type InterestIntent = "interested" | "january_reminder";
 
 export interface InterestPayload {
   companyName: string;
   rcNumber: string;
   registrationYear: number;
+  registrationDate: string | null;
   email: string;
-  exp: number; // unix seconds
+  intent: InterestIntent;
+  exp: number;
 }
 
 function secret(): string | null {
@@ -39,6 +41,13 @@ export function verifyInterestToken(token: unknown): InterestPayload | null {
   if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
   try {
     const payload = JSON.parse(Buffer.from(data, "base64url").toString("utf8"));
+    const intent: InterestIntent =
+      payload?.intent === "january_reminder" ? "january_reminder" : "interested";
+    const registrationDate =
+      typeof payload?.registrationDate === "string" &&
+      /^\d{4}-\d{2}-\d{2}$/.test(payload.registrationDate)
+        ? payload.registrationDate
+        : null;
     if (
       typeof payload?.companyName !== "string" || !payload.companyName.trim() ||
       typeof payload?.rcNumber !== "string" || !payload.rcNumber.trim() ||
@@ -46,11 +55,16 @@ export function verifyInterestToken(token: unknown): InterestPayload | null {
       typeof payload?.email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) ||
       typeof payload?.exp !== "number" || payload.exp < Math.floor(Date.now() / 1000)
     ) return null;
+    // Cohort guard: January reminder is for 2025 only; anything else is
+    // treated as interested so a mislabelled link cannot create a reminder
+    // for the wrong cohort.
     return {
       companyName: payload.companyName.trim().slice(0, 160),
       rcNumber: payload.rcNumber.trim().slice(0, 40),
       registrationYear: payload.registrationYear,
+      registrationDate,
       email: payload.email.trim().toLowerCase().slice(0, 160),
+      intent: payload.registrationYear === 2025 ? intent : "interested",
       exp: payload.exp,
     };
   } catch {
