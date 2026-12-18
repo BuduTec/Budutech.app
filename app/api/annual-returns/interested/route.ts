@@ -130,9 +130,14 @@ export async function POST(req: Request) {
   }
 
   // Consent + January reminder records (best-effort; lead already saved).
+  // consent_type values here must stay in sync with the consent_records
+  // check constraint (migration 20261218000005 widens it for
+  // 'whatsapp_contact' and 'reminder_email_only'). A rejected batch insert
+  // would otherwise silently lose even the service_request record, so
+  // non-2xx responses are logged, not swallowed.
   if (leadId) {
     try {
-      await fetch(`${base}/rest/v1/consent_records`, {
+      const consentRes = await fetch(`${base}/rest/v1/consent_records`, {
         method: "POST",
         headers: { ...headers, Prefer: "return=minimal" },
         body: JSON.stringify([
@@ -158,8 +163,12 @@ export async function POST(req: Request) {
         ]),
         signal: AbortSignal.timeout(8_000),
       });
+      if (!consentRes.ok)
+        console.error(
+          `[interested] consent_records insert failed (${consentRes.status}) for ${reference}`,
+        );
       if (reminder) {
-        await fetch(`${base}/rest/v1/compliance_reminders`, {
+        const reminderRes = await fetch(`${base}/rest/v1/compliance_reminders`, {
           method: "POST",
           headers: { ...headers, Prefer: "return=minimal" },
           body: JSON.stringify({
@@ -170,6 +179,10 @@ export async function POST(req: Request) {
           }),
           signal: AbortSignal.timeout(8_000),
         });
+        if (!reminderRes.ok)
+          console.error(
+            `[interested] compliance_reminders insert failed (${reminderRes.status}) for ${reference}`,
+          );
       }
     } catch {
       console.error(`[interested] consent/reminder record failed for ${reference}`);
