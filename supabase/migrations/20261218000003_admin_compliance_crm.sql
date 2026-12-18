@@ -1,4 +1,7 @@
 -- Phase 1 admin CRM lifecycle. FILE ONLY: Kiisi applies via Supabase dashboard.
+-- Pre-check before applying (constraint validates existing rows):
+--   select distinct lead_status from public.compliance_leads;
+-- Every value must be in the list below, or the constraint creation fails.
 alter table public.compliance_leads add column if not exists internal_notes text;
 alter table public.compliance_leads add column if not exists next_action text;
 alter table public.compliance_leads add column if not exists next_action_at timestamptz;
