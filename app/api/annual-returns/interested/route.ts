@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 import { sendLeadAlerts } from "@/lib/annual-returns/lead-alerts";
 import { verifyInterestToken } from "@/lib/annual-returns/interest-token";
+import { normalizePhoneE164 } from "@/lib/annual-returns/phone";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -40,9 +41,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Please tick the consent box so we can contact you." }, { status: 400 });
 
   // WhatsApp number is compulsory (ChatGPT original idea, Emmanuel 18 Dec).
-  const phone = clean(body.phone, 40);
-  const digits = phone.replace(/\D/g, "");
-  if (digits.length < 10 || digits.length > 15)
+  const phone = normalizePhoneE164(clean(body.phone, 40));
+  if (!phone)
     return NextResponse.json(
       { error: "Please enter a valid WhatsApp number — it is required so we can reach you." },
       { status: 400 },
@@ -92,7 +92,7 @@ export async function POST(req: Request) {
     company_type: "unsure",
     previous_returns_status: "unsure",
     help_with: "annual_returns",
-    preferred_contact_channel: "whatsapp",
+    preferred_contact_channel: reminder ? "email" : "whatsapp",
     contact_name: null,
     email: payload.email,
     phone,
@@ -102,10 +102,10 @@ export async function POST(req: Request) {
     lead_status: "new",
     service_consent: true,
     marketing_consent: false,
-    consent_text_version: "annual-returns-interested-v2-2026-12-18",
+    consent_text_version: "annual-returns-interested-v3-2026-12-18",
     utm: {
       utm_source: "sender", utm_medium: "email", utm_campaign: "cac_annual_returns",
-      intent: payload.intent, notes: notes || null,
+      intent: payload.intent, notes: notes || null, whatsapp_permission: body.whatsappPermission === true, reminder_channel: reminder ? "email_only" : null,
       ...(reminder ? { reminder_scheduled_for: JANUARY_REMINDER_AT } : {}),
     },
     created_at: new Date().toISOString(),
@@ -141,9 +141,16 @@ export async function POST(req: Request) {
             consent_text_version: lead.consent_text_version,
             source_page: "/annual-returns/interested",
           },
+          ...(body.whatsappPermission === true
+            ? [{
+                lead_id: leadId, consent_type: "whatsapp_contact", is_granted: true,
+                consent_text_version: lead.consent_text_version,
+                source_page: "/annual-returns/interested",
+              }]
+            : []),
           ...(reminder
             ? [{
-                lead_id: leadId, consent_type: "reminder", is_granted: true,
+                lead_id: leadId, consent_type: "reminder_email_only", is_granted: true,
                 consent_text_version: lead.consent_text_version,
                 source_page: "/annual-returns/interested",
               }]

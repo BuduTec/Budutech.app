@@ -137,7 +137,7 @@ function clientText(lead: LeadAlertInput): string {
     `Your reference is ${oneLine(lead.reference)}.`,
     "",
     reminder
-      ? "We will remind you in January on WhatsApp and email. If you need help sooner, reply to this email or WhatsApp +234 902 759 1229."
+      ? "We will remind you by email only on 4 January 2027 at 9:00am. We will not send the January reminder on WhatsApp. If you need help sooner, reply to this email or WhatsApp +234 902 759 1229."
       : "Our Compliance Desk will review your company individually and contact you on WhatsApp. If you need us sooner, reply to this email or WhatsApp +234 902 759 1229.",
     "",
     "BuduTech service fee is ₦7,000 per filing year. Official CAC charges",

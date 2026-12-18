@@ -5,7 +5,7 @@
 // Usage: INTEREST_LINK_SECRET=<Vercel secret> node scripts/generate-interest-links.mjs in.csv out.csv
 // Input: email,company_name,rc_number,registration_date
 // Output adds: registration_year,registration_date_display,cta_label,cta_url,interested_url,read_more_url
-import { createHmac } from "crypto";
+import { createCipheriv, createHash, randomBytes } from "crypto";
 import { readFileSync, writeFileSync } from "fs";
 
 const secret = process.env.INTEREST_LINK_SECRET?.trim();
@@ -67,13 +67,17 @@ for (const row of rows.slice(1)) {
         day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
       })
     : String(year);
-  const data = Buffer.from(JSON.stringify({
+  // Opaque AES-256-GCM token: no PII readable from URL.
+  const key = createHash("sha256").update(secret).digest();
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", key, iv);
+  const body = Buffer.concat([cipher.update(JSON.stringify({
     companyName, rcNumber, registrationYear: year,
     registrationDate: /^\d{4}-\d{2}-\d{2}$/.test(registrationDate) ? registrationDate : null,
     email, intent, exp,
-  })).toString("base64url");
-  const sig = createHmac("sha256", secret).update(data).digest("base64url");
-  const url = `https://budutech.app/annual-returns/interested?t=${data}.${sig}`;
+  }), "utf8"), cipher.final()]);
+  const token = [iv, body, cipher.getAuthTag()].map((b) => b.toString("base64url")).join(".");
+  const url = `https://budutech.app/annual-returns/interested?t=${token}`;
   out.push([...row, String(year), display, ctaLabel, url, url, "https://budutech.app/annual-returns"]);
 }
 writeFileSync(output, out.map((r) => r.map(csvCell).join(",")).join("\n") + "\n");

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { normalizePhoneE164 } from "@/lib/annual-returns/phone";
 
 interface Props {
   token: string;
@@ -27,13 +28,13 @@ export default function InterestedClient({
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
   const [consent, setConsent] = useState(false);
+  const [whatsappPermission, setWhatsappPermission] = useState(false);
   const [state, setState] = useState<"idle" | "sending" | "done" | "already" | "error">("idle");
   const [message, setMessage] = useState("");
   const [reference, setReference] = useState("");
 
   async function submit() {
-    const digits = phone.replace(/\D/g, "");
-    if (digits.length < 10 || digits.length > 15) {
+    if (!normalizePhoneE164(phone)) {
       setState("error");
       setMessage("Please enter your WhatsApp number — it is required so we can reach you.");
       return;
@@ -50,7 +51,7 @@ export default function InterestedClient({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          token, phone: phone.trim(), notes: notes.trim(), serviceConsent: consent,
+          token, phone: normalizePhoneE164(phone), notes: notes.trim(), serviceConsent: consent, whatsappPermission,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -79,7 +80,7 @@ export default function InterestedClient({
         </p>
         <p className="mt-3">
           {reminder
-            ? "We will remind you in January about your annual returns. A thank-you email is on its way to your company email."
+            ? "We will email you on 4 January 2027 at 9:00am about your annual returns. January reminder is by email only. A thank-you email is on its way."
             : "Our Compliance Desk will review your company individually and contact you on WhatsApp. A thank-you email is on its way to your company email."}{" "}
           This does not confirm your CAC filing status or any deadline.
         </p>
@@ -107,7 +108,7 @@ export default function InterestedClient({
       </div>
       <p className="mt-5 leading-7 text-slate-600">
         {reminder
-          ? "You registered in 2025. Leave your WhatsApp number and we will remind you in January, when your first annual return window approaches."
+          ? "You registered in 2025. We will remind you by email only on 4 January 2027 at 9:00am. Your WhatsApp number is collected for our records; we will not WhatsApp the January reminder."
           : "One click and we take it from there."}{" "}
         BuduTech service fee is ₦7,000 per filing year. Official CAC charges
         are separate and confirmed with you before any filing.
@@ -139,11 +140,16 @@ export default function InterestedClient({
       <label className="mt-4 flex items-start gap-3 leading-7 text-slate-700">
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1.5" />
         <span>
-          I agree that BuduTech Services Limited may contact me on WhatsApp and
-          email about annual returns help for this company
-          {reminder ? ", including a January reminder" : ""}. BuduTech is an
-          independent private provider, not CAC.
+          {reminder
+            ? "I agree that BuduTech Services Limited may email me a January reminder on 4 January 2027 about annual returns help for this company. January contact is by email only."
+            : "I agree that BuduTech Services Limited may contact me by email about annual returns help for this company."}{" "}
+          BuduTech is an independent private provider, not CAC. See our{" "}
+          <a href="/privacy" className="font-bold text-brand-blue underline">privacy policy</a>.
         </span>
+      </label>
+      <label className="mt-4 flex items-start gap-3 leading-7 text-slate-700">
+        <input type="checkbox" checked={whatsappPermission} onChange={(e) => setWhatsappPermission(e.target.checked)} className="mt-1.5" />
+        <span>Optional: BuduTech may also contact me on WhatsApp about this request.</span>
       </label>
       {state === "error" && message ? (
         <p className="mt-5 rounded-xl bg-red-50 p-4 font-semibold text-red-700">{message}</p>

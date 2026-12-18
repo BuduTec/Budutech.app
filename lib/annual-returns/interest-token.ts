@@ -1,9 +1,9 @@
-// Signed per-company CAC annual-returns email links.
+// Opaque encrypted per-company CAC annual-returns email links.
 // Payload: { companyName, rcNumber, registrationYear, registrationDate,
 //            email, intent, exp }
 // intent: "interested" (2024 cohort first) or "january_reminder" (2025).
 // Secret INTEREST_LINK_SECRET identical in Vercel + link generator.
-import { createHmac, timingSafeEqual } from "crypto";
+import { createCipheriv, createDecipheriv, createHash, randomBytes } from "crypto";
 
 export type InterestIntent = "interested" | "january_reminder";
 
@@ -26,21 +26,29 @@ export function interestLinksConfigured(): boolean {
   return secret() !== null;
 }
 
-function sign(data: string, key: string): string {
-  return createHmac("sha256", key).update(data).digest("base64url");
+// Opaque token: AES-256-GCM encrypted payload. No company/RC/email is
+// readable from the URL (Hydrogen Task 0 critical finding).
+function aesKey(key: string): Buffer {
+  return createHash("sha256").update(key).digest();
+}
+export function encryptInterestPayload(payload: InterestPayload, key: string): string {
+  const iv = randomBytes(12);
+  const cipher = createCipheriv("aes-256-gcm", aesKey(key), iv);
+  const body = Buffer.concat([cipher.update(JSON.stringify(payload), "utf8"), cipher.final()]);
+  return [iv, body, cipher.getAuthTag()].map((b) => b.toString("base64url")).join(".");
 }
 
 export function verifyInterestToken(token: unknown): InterestPayload | null {
   const key = secret();
   if (!key || typeof token !== "string" || token.length > 2048) return null;
-  const [data, signature, extra] = token.split(".");
-  if (!data || !signature || extra) return null;
-  const expected = sign(data, key);
-  const a = Buffer.from(signature);
-  const b = Buffer.from(expected);
-  if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
+  const parts = token.split(".");
+  if (parts.length !== 3) return null;
   try {
-    const payload = JSON.parse(Buffer.from(data, "base64url").toString("utf8"));
+    const decipher = createDecipheriv("aes-256-gcm", aesKey(key), Buffer.from(parts[0], "base64url"));
+    decipher.setAuthTag(Buffer.from(parts[2], "base64url"));
+    const payload = JSON.parse(Buffer.concat([
+      decipher.update(Buffer.from(parts[1], "base64url")), decipher.final(),
+    ]).toString("utf8"));
     const intent: InterestIntent =
       payload?.intent === "january_reminder" ? "january_reminder" : "interested";
     const registrationDate =
