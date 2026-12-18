@@ -11,5 +11,5 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
   let error = stage && !validStage ? `Unknown stage "${stage}". Showing all leads.` : "";
   try { leads = await listLeads(validStage); }
   catch { error = "Could not load leads. Check Supabase env and apply pending migrations."; }
-  return <AdminClient leads={leads} stages={[...LEAD_STAGES]} authed error={error} />;
+  return <AdminClient leads={leads} stages={[...LEAD_STAGES]} authed error={error} activeStage={validStage} />;
 }
