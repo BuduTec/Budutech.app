@@ -204,13 +204,8 @@ export default function CACFlashSalePage() {
       <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-blue font-black text-white shadow-sm">
-              B
-            </div>
-            <div className="hidden sm:block">
-              <div className="text-sm font-black text-brand-ink">BUDUTECH SERVICES LTD</div>
-              <div className="text-xs font-semibold text-slate-500">RC 9626592</div>
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/budutech-logo-lockup-navy-480.png" alt="BuduTech Services LTD, RC 9626592" width={480} height={85} className="h-10 w-auto max-w-[180px] object-contain sm:max-w-[210px]" />
           </Link>
           <a
             href={whatsappUrl("Hello BuduTech, I have a question about the CAC Flash Sale offer.")}

@@ -8,7 +8,8 @@ export default function Footer() {
       <Container className="py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="mb-4 text-xl font-black">BUDUTECH</div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/budutech-logo-lockup-white-480.png" alt="BuduTech Services LTD, RC 9626592" width={480} height={85} className="mb-5 h-12 w-auto max-w-[240px] object-contain" />
             <p className="max-w-sm text-sm leading-7 text-slate-300">{site.description}</p>
             <p className="mt-5 text-sm font-semibold text-slate-300">RC {site.rcNumber} · {site.location}</p>
             <p className="mt-3 text-sm leading-7 text-slate-300">BuduTech is an independent private company. We are not CAC or any government agency.</p>

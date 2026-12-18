@@ -19,11 +19,8 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur">
       <div className="container flex h-20 items-center justify-between">
         <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-blue text-lg font-black text-white">B</span>
-          <span>
-            <span className="block text-lg font-black tracking-tight">BUDUTECH</span>
-            <span className="block text-[10px] font-bold uppercase tracking-[.22em] text-slate-500">Services LTD</span>
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/budutech-logo-lockup-navy-480.png" alt="BuduTech Services LTD, RC 9626592" width={480} height={85} className="h-11 w-auto max-w-[190px] object-contain sm:max-w-[220px]" />
         </Link>
 
         <nav className="hidden items-center gap-7 lg:flex">

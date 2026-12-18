@@ -6,7 +6,7 @@ export function organizationSchema() {
     "@type": "Organization",
     name: site.name,
     url: site.url,
-    logo: `${site.url}/logo.svg`,
+    logo: `${site.url}/brand/budutech-icon-512.png`,
     description: site.description,
     identifier: { "@type": "PropertyValue", propertyID: "RC", value: site.rcNumber },
     founder: { "@type": "Person", name: site.founder },
