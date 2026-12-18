@@ -1,19 +1,25 @@
 // Annual Returns lead alerts (server-only): internal alert to Compliance
 // Desk + thank-you/confirmation email to the client (email contact only).
 // Provider: Sender transactional API. Never throws; a saved lead is never
-// lost because email failed. Env: SENDER_API_TOKEN, COMPLIANCE_ALERT_EMAIL,
+// lost because email failed. Env: SENDER_API_TOKEN,
+// COMPLIANCE_ALERT_DIRECT_EMAIL, COMPLIANCE_ALERT_COPY_EMAIL,
 // COMPLIANCE_FROM_EMAIL, COMPLIANCE_ALERT_FROM_EMAIL, COMPLIANCE_FROM_NAME.
 //
-// Internal alert routing: the alert is sent TO compliance@budutech.app,
-// which forwards to the Compliance Desk mailbox. It is sent FROM a
-// different budutech.app address (default info@budutech.app). On
-// 18 Dec 2026 Sender returned 400 for the internal alert when From and To
-// were both compliance@budutech.app, while the client confirmation from
-// the same From address succeeded. The self-send is the leading
-// explanation, not a proven cause: the old code discarded Sender's error
-// body. Sending from a different verified-domain address removes that
-// variable, keeps the destination route unchanged, and the error logging
-// below will show Sender's own message if a 400 happens again.
+// Internal alert routing (18 Dec 2026 decision, Emmanuel approved):
+// primary alert goes DIRECT to budutech1@gmail.com, with a separate copy
+// to compliance@budutech.app. Sender transactional API documents no CC
+// field, so the copy is a second send with its own idempotency key.
+// Reason: compliance@budutech.app forwards through Cloudflare to
+// budutech1@gmail.com, and that forwarding did not deliver the
+// 18 Dec 2026 TEST 5 alert (Sender accepted it, Cloudflare activity had
+// no forwarding row, Gmail was rate-limiting forwarded mail). Direct
+// delivery removes the forwarding hop for the primary alert. The copy
+// keeps the compliance address on record. Internal result and log
+// "internal=" reflect the direct send; "copy=" reflects the copy send.
+// Legacy COMPLIANCE_ALERT_EMAIL, if still set in Vercel, is used as the
+// copy address only, so an old env value cannot reroute the primary
+// alert back through forwarding. Alert From defaults to
+// info@budutech.app and is never the same address as the recipient.
 
 export interface LeadAlertInput {
   reference: string;
@@ -346,28 +352,46 @@ export async function sendLeadAlerts(lead: LeadAlertInput): Promise<LeadAlertRes
     "compliance@budutech.app",
   );
   const fromName = env("COMPLIANCE_FROM_NAME", "BuduTech Services Limited");
-  const alertEmail = normalizeEmail(
-    env("COMPLIANCE_ALERT_EMAIL", "compliance@budutech.app"),
+  const alertDirectEmail = normalizeEmail(
+    env("COMPLIANCE_ALERT_DIRECT_EMAIL", "budutech1@gmail.com"),
+    "budutech1@gmail.com",
+  );
+  const alertCopyEmail = normalizeEmail(
+    env(
+      "COMPLIANCE_ALERT_COPY_EMAIL",
+      env("COMPLIANCE_ALERT_EMAIL", "compliance@budutech.app"),
+    ),
     "compliance@budutech.app",
   );
-  const alertFromEmail = distinctFrom(
-    normalizeEmail(
-      env("COMPLIANCE_ALERT_FROM_EMAIL", "info@budutech.app"),
-      "info@budutech.app",
-    ),
-    alertEmail,
+  const alertFromPreferred = normalizeEmail(
+    env("COMPLIANCE_ALERT_FROM_EMAIL", "info@budutech.app"),
+    "info@budutech.app",
   );
   const reminder = lead.intent === "january_reminder";
 
+  const internalSubject = reminder
+    ? `January reminder request: ${oneLine(lead.reference)}`
+    : `New Annual Returns lead: ${oneLine(lead.reference)}`;
+  const internalBodyText = internalText(lead);
+  const internalBodyHtml = internalHtml(lead);
   const jobs: Array<Promise<boolean>> = [
     sendEmail({
-      token, fromEmail: alertFromEmail, fromName, toEmail: alertEmail,
-      subject: reminder
-        ? `January reminder request: ${oneLine(lead.reference)}`
-        : `New Annual Returns lead: ${oneLine(lead.reference)}`,
-      text: internalText(lead),
-      html: internalHtml(lead),
-      idempotencyKey: `annual-returns-internal-${lead.reference}`,
+      token,
+      fromEmail: distinctFrom(alertFromPreferred, alertDirectEmail),
+      fromName, toEmail: alertDirectEmail,
+      subject: internalSubject,
+      text: internalBodyText,
+      html: internalBodyHtml,
+      idempotencyKey: `annual-returns-internal-direct-${lead.reference}`,
+    }),
+    sendEmail({
+      token,
+      fromEmail: distinctFrom(alertFromPreferred, alertCopyEmail),
+      fromName, toEmail: alertCopyEmail,
+      subject: internalSubject,
+      text: internalBodyText,
+      html: internalBodyHtml,
+      idempotencyKey: `annual-returns-internal-copy-${lead.reference}`,
     }),
   ];
   if (clientApplicable) {
@@ -388,8 +412,10 @@ export async function sendLeadAlerts(lead: LeadAlertInput): Promise<LeadAlertRes
     settled[i]?.status === "fulfilled" && settled[i].value ? "sent" : "failed";
   const result: LeadAlertResult = {
     internal: outcome(0),
-    client: clientApplicable ? outcome(1) : "not_applicable",
+    client: clientApplicable ? outcome(2) : "not_applicable",
   };
-  console.info(`[lead-alerts] lead ${lead.reference}: internal=${result.internal} client=${result.client}`);
+  console.info(
+    `[lead-alerts] lead ${lead.reference}: internal=${result.internal} copy=${outcome(1)} client=${result.client}`,
+  );
   return result;
 }
