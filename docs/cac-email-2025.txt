@@ -1,0 +1,14 @@
+Hello,
+
+{{company_name}} (RC {{rc_number}}), registered in 2025. January reminder by email only on 4 January 2027 at 9:00am.
+
+YOUR COMPANY REGISTRATION IS NOT THE END OF YOUR CAC OBLIGATIONS.
+
+Annual returns are not tax returns. BuduTech service charge ₦7,000 per filing year; official CAC charges separate. No overdue claim; filing status not verified.
+
+[Remind me in January] {{cta_url}}
+[Read more] https://budutech.app/annual-returns
+WhatsApp/call +234 902 759 1229
+
+BuduTech Services Limited is an independent private provider, not CAC.
+Unsubscribe: {{unsubscribe_url}}

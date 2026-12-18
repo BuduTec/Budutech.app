@@ -1,36 +1,26 @@
 "use client";
 
 import Script from "next/script";
+import { usePathname } from "next/navigation";
 
 export default function Analytics() {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
+  const pathname = usePathname();
+  // Suppress GA + Meta Pixel on tokenised interested page: URL must never
+  // reach analytics (Hydrogen Task 0).
+  if (pathname?.startsWith("/annual-returns/interested")) return null;
   return (
     <>
-      {/* Google Analytics: only when a real measurement ID is configured */}
       {gaId ? (<>
-      <Script
-        strategy="afterInteractive"
-        src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-      />
-      <Script
-        id="gtag-init"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `
+      <Script strategy="afterInteractive" src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+      <Script id="gtag-init" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', '${gaId}');
-          `,
-        }}
-      /></>) : null}
-
-      {/* Meta Pixel */}
-      <Script
-        id="fb-pixel"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `
+          ` }} />
+      </>) : null}
+      <Script id="fb-pixel" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: `
             !function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
             n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -41,9 +31,7 @@ export default function Analytics() {
             'https://connect.facebook.net/en_US/fbevents.js');
             fbq('init', '1915513149012218');
             fbq('track', 'PageView');
-          `,
-        }}
-      />
+          ` }} />
     </>
   );
 }
