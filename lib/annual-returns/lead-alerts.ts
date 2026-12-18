@@ -9,9 +9,11 @@
 // different budutech.app address (default info@budutech.app). On
 // 18 Dec 2026 Sender returned 400 for the internal alert when From and To
 // were both compliance@budutech.app, while the client confirmation from
-// the same From address succeeded. Sending the alert from a different
-// verified-domain address avoids that self-send rejection and keeps the
-// destination route unchanged.
+// the same From address succeeded. The self-send is the leading
+// explanation, not a proven cause: the old code discarded Sender's error
+// body. Sending from a different verified-domain address removes that
+// variable, keeps the destination route unchanged, and the error logging
+// below will show Sender's own message if a 400 happens again.
 
 export interface LeadAlertInput {
   reference: string;
@@ -41,7 +43,7 @@ export interface LeadAlertResult {
 
 const SENDER_ENDPOINT = "https://api.sender.net/v2/message/send";
 const SEND_TIMEOUT_MS = 8_000;
-const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
+const EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 
 function env(name: string, fallback: string): string {
   const value = process.env[name]?.trim();
@@ -54,7 +56,10 @@ function env(name: string, fallback: string): string {
 function normalizeEmail(value: string, fallback: string): string {
   const angled = value.match(/<([^<>]+)>/);
   const candidate = (angled ? angled[1] : value).trim().replace(/^["']|["']$/g, "").trim();
-  return EMAIL_RE.test(candidate) ? candidate : fallback;
+  const local = candidate.split("@")[0] || "";
+  const valid = EMAIL_RE.test(candidate)
+    && !local.startsWith(".") && !local.endsWith(".") && !candidate.includes("..");
+  return valid ? candidate : fallback;
 }
 
 function oneLine(value: string): string {
@@ -75,8 +80,10 @@ function utmSummary(utm: Record<string, unknown>): string {
 }
 
 // Log Sender's own error message so a 400 is diagnosable from runtime
-// logs. Email addresses and long tokens are stripped before logging, so
-// no personal data or secret reaches the log line.
+// logs. Emails, phone-like numbers, quoted strings, HTML tags and long
+// tokens are stripped before logging. A free-text name echoed by Sender
+// could still appear, so the log line is kept short and is not treated
+// as personal-data free.
 async function senderErrorDetail(res: Response): Promise<string> {
   try {
     const body = await res.text();
@@ -86,8 +93,15 @@ async function senderErrorDetail(res: Response): Promise<string> {
       const parts: string[] = [];
       if (typeof parsed.message === "string") parts.push(parsed.message);
       if (parsed.errors && typeof parsed.errors === "object") {
+        const flatten = (value: unknown): string => {
+          if (Array.isArray(value)) return value.map(flatten).join(", ");
+          if (value && typeof value === "object")
+            return Object.entries(value as Record<string, unknown>)
+              .map(([k, v]) => `${k}: ${flatten(v)}`).join(", ");
+          return String(value);
+        };
         for (const [field, value] of Object.entries(parsed.errors as Record<string, unknown>)) {
-          parts.push(`${field}: ${Array.isArray(value) ? value.join(", ") : String(value)}`);
+          parts.push(`${field}: ${flatten(value)}`);
         }
       }
       if (parts.length) message = parts.join(" | ");
@@ -95,8 +109,13 @@ async function senderErrorDetail(res: Response): Promise<string> {
       // Non-JSON body: use it as-is, sanitised below.
     }
     return oneLine(message)
+      .replace(/<[^>]*>/g, " ")
+      .replace(/"[^"]*"|'[^']*'/g, "[quoted]")
       .replace(/[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+/g, "[email]")
       .replace(/[A-Za-z0-9_-]{32,}/g, "[token]")
+      .replace(/\+?\d[\d\s()/-]{6,}\d/g, "[number]")
+      .replace(/\s+/g, " ")
+      .trim()
       .slice(0, 300);
   } catch {
     return "no response body";
@@ -173,9 +192,8 @@ function internalText(lead: LeadAlertInput): string {
     ...internalRows(lead).map(([label, value]) => `${label}: ${value}`),
     "",
     reminder
-      ? "Next step: January reminder is recorded as pending. Move this company"
-      : "Next step: move this company to Interested in the CAC Hub, then review",
-    "it individually before any status claim, quotation, or filing.",
+      ? "Next step: January reminder is recorded as pending. Move this company to the January list, then review it individually before any status claim, quotation, or filing."
+      : "Next step: move this company to Interested in the CAC Hub, then review it individually before any status claim, quotation, or filing.",
     "BuduTech service fee is ₦7,000 per filing year;",
     "official CAC charges are separate and must be verified per company.",
   ].join("\n");
@@ -236,7 +254,7 @@ function emailShell(args: { heading: string; bodyHtml: string }): string {
 }
 
 function paragraph(text: string): string {
-  return `<p style="margin:0 0 14px 0;color:#334155;font-size:15px;line-height:1.65;">${escapeHtml(text)}</p>`;
+  return `<p style="margin:0 0 14px 0;color:#334155;font-size:15px;line-height:1.65;overflow-wrap:anywhere;">${escapeHtml(text)}</p>`;
 }
 
 function clientHtml(lead: LeadAlertInput): string {
@@ -280,7 +298,7 @@ function internalHtml(lead: LeadAlertInput): string {
     .map(
       ([label, value]) =>
         `<tr><td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;color:#64748b;font-size:13px;white-space:nowrap;vertical-align:top;">${escapeHtml(label)}</td>` +
-        `<td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;color:#0f172a;font-size:14px;line-height:1.5;">${escapeHtml(value)}</td></tr>`,
+        `<td style="padding:8px 12px;border-bottom:1px solid #e2e8f0;color:#0f172a;font-size:14px;line-height:1.5;overflow-wrap:anywhere;">${escapeHtml(value)}</td></tr>`,
     )
     .join("");
   const body = [
@@ -306,6 +324,17 @@ function internalHtml(lead: LeadAlertInput): string {
   });
 }
 
+// Pick a From address that is not the To address. Sender returned 400
+// for the internal self-send on 18 Dec 2026 (leading explanation, not
+// proven), so no send here is ever From and To the same address, even
+// when env values point at info@budutech.app or the client address is
+// the compliance address itself.
+function distinctFrom(preferred: string, toEmail: string): string {
+  const candidates = [preferred, "info@budutech.app", "compliance@budutech.app"];
+  return candidates.find((c) => c.toLowerCase() !== toEmail.trim().toLowerCase())
+    || "info@budutech.app";
+}
+
 export async function sendLeadAlerts(lead: LeadAlertInput): Promise<LeadAlertResult> {
   const clientApplicable = lead.contactMethod === "email";
   const token = process.env.SENDER_API_TOKEN?.trim();
@@ -322,15 +351,13 @@ export async function sendLeadAlerts(lead: LeadAlertInput): Promise<LeadAlertRes
     env("COMPLIANCE_ALERT_EMAIL", "compliance@budutech.app"),
     "compliance@budutech.app",
   );
-  // Never send the internal alert from the same address it goes to:
-  // Sender returned 400 for that self-send on 18 Dec 2026.
-  let alertFromEmail = normalizeEmail(
-    env("COMPLIANCE_ALERT_FROM_EMAIL", "info@budutech.app"),
-    "info@budutech.app",
+  const alertFromEmail = distinctFrom(
+    normalizeEmail(
+      env("COMPLIANCE_ALERT_FROM_EMAIL", "info@budutech.app"),
+      "info@budutech.app",
+    ),
+    alertEmail,
   );
-  if (alertFromEmail.toLowerCase() === alertEmail.toLowerCase()) {
-    alertFromEmail = "info@budutech.app";
-  }
   const reminder = lead.intent === "january_reminder";
 
   const jobs: Array<Promise<boolean>> = [
@@ -346,7 +373,8 @@ export async function sendLeadAlerts(lead: LeadAlertInput): Promise<LeadAlertRes
   ];
   if (clientApplicable) {
     jobs.push(sendEmail({
-      token, fromEmail, fromName, toEmail: lead.contactDetail,
+      token, fromEmail: distinctFrom(fromEmail, lead.contactDetail), fromName,
+      toEmail: lead.contactDetail,
       toName: lead.contactName || undefined,
       subject: reminder
         ? `Thank you. Your January reminder is set. Reference ${oneLine(lead.reference)}`

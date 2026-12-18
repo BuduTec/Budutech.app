@@ -21,13 +21,14 @@ marketing consent.
 | `SENDER_API_TOKEN` | Yes | Sender API access token (Account settings → API access tokens). Secret: set in Vercel only, never in chat or code. |
 | `COMPLIANCE_ALERT_EMAIL` | No | Defaults to compliance@budutech.app |
 | `COMPLIANCE_FROM_EMAIL` | No | Defaults to compliance@budutech.app; must stay on the Sender-verified domain |
-| `COMPLIANCE_ALERT_FROM_EMAIL` | No | Defaults to info@budutech.app. The internal alert is sent from this address to the alert address, never from the alert address to itself: Sender returned 400 for that self-send on 18 Dec 2026 |
+| `COMPLIANCE_ALERT_FROM_EMAIL` | No | Defaults to info@budutech.app. The internal alert is sent from this address to the alert address, never from the alert address to itself. Sender returned 400 for that self-send on 18 Dec 2026; self-send is the leading explanation, not proven, because the old code discarded Sender's error body |
 | `COMPLIANCE_FROM_NAME` | No | Defaults to BuduTech Services Limited |
 
 Without `SENDER_API_TOKEN`, leads still save and the form still returns the
 reference; the server log records `not_configured`. Email failure likewise
-never fails the form. Logs carry reference and outcome, plus Sender error message on failure
-with email addresses and tokens stripped. No personal data.
+never fails the form. Logs carry reference and outcome, plus Sender's error message on
+failure with emails, phone-like numbers, quoted strings and long tokens stripped. A
+free-text name echoed by Sender could still appear in that short log line.
 
 ## Test after merge + env set
 
