@@ -44,7 +44,7 @@ export async function POST(req: Request) {
   const phone = normalizePhoneE164(clean(body.phone, 40));
   if (!phone)
     return NextResponse.json(
-      { error: "Please enter a valid WhatsApp number — it is required so we can reach you." },
+      { error: "Please enter a valid WhatsApp number, it is required so we can reach you." },
       { status: 400 },
     );
   const notes = clean(body.notes, 1000);
@@ -207,8 +207,8 @@ export async function POST(req: Request) {
     notes: notes || null,
     intent: payload.intent,
     sourceLabel: reminder
-      ? "CAC email — Remind me in January button (2025 cohort)"
-      : "CAC email — I'm interested button",
+      ? "CAC email, Remind me in January button (2025 cohort)"
+      : "CAC email, I'm interested button",
     utm: lead.utm,
   });
 

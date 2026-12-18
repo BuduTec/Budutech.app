@@ -1,4 +1,4 @@
-# Annual Returns V1 — operations
+# Annual Returns V1, operations
 
 Route: `/annual-returns` (After Registration campaign).
 

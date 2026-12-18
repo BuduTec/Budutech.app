@@ -36,7 +36,7 @@ export default function InterestedClient({
   async function submit() {
     if (!normalizePhoneE164(phone)) {
       setState("error");
-      setMessage("Please enter your WhatsApp number — it is required so we can reach you.");
+      setMessage("Please enter your WhatsApp number, it is required so we can reach you.");
       return;
     }
     if (!consent) {
@@ -69,10 +69,10 @@ export default function InterestedClient({
       <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-6 leading-8 text-emerald-900 md:p-8">
         <h2 className="text-2xl font-black">
           {state === "already"
-            ? "Already recorded — thank you."
+            ? "Already recorded. Thank you."
             : reminder
-              ? "Reminder set — thank you."
-              : "Interest confirmed — thank you."}
+              ? "Reminder set. Thank you."
+              : "Interest confirmed. Thank you."}
         </h2>
         <p className="mt-3">
           We have your request for {companyName} (RC {rcNumber}).
@@ -164,7 +164,7 @@ export default function InterestedClient({
           ? "Confirming…"
           : reminder
             ? "Remind me in January"
-            : "I'm interested — confirm"}
+            : "I'm interested, confirm"}
       </button>
       <p className="mt-5 text-sm leading-6 text-slate-500">
         Prefer to talk first?{" "}

@@ -25,7 +25,7 @@ export default function AdminClient({ leads, stages, authed, error }: { leads: L
       <button type="submit" style={{marginTop:12,padding:"12px 20px"}}>Sign in</button>
     </form><p>{msg}</p></main>;
   return <main style={{maxWidth:1100,margin:"0 auto",padding:24,fontFamily:"system-ui"}}>
-    <h1>Compliance CRM — Annual Returns</h1>
+    <h1>Compliance CRM, Annual Returns</h1>
     <p>{leads.length} leads shown (max 200, newest first). Filing status is not verified until individually checked. Service charge ₦7,000/filing year; official CAC charges separate.</p>
     <nav style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"center"}}><a href="/admin/compliance">All</a>{stages.map(s=><a key={s} href={`?stage=${s}`}>{s}</a>)}
       <button onClick={logout} style={{marginLeft:"auto",padding:"6px 14px"}}>Sign out</button></nav>
@@ -49,7 +49,7 @@ function LeadCard({ lead, stages, setMsg }: { lead: Lead; stages: string[]; setM
   });
   async function patch(body: Record<string, unknown>): Promise<boolean> {
     const r = await fetch(`/api/admin/compliance/leads/${lead.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    if (!r.ok) { setMsg(r.status === 401 ? "Session expired. Sign in again." : "Save failed — migration/env may be pending."); return false; }
+    if (!r.ok) { setMsg(r.status === 401 ? "Session expired. Sign in again." : "Save failed, migration/env may be pending."); return false; }
     const data = await r.json().catch(() => ({}));
     if (data.lead) setSaved(data.lead);
     setMsg(data.auditOk === false ? "Saved, but audit log write failed." : "Saved.");
