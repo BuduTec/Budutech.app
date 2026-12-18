@@ -1,4 +1,4 @@
--- FILE ONLY — NOT APPLIED. Kiisi applies via Supabase dashboard after review.
+-- FILE ONLY, NOT APPLIED. Kiisi applies via Supabase dashboard after review.
 -- Future opaque-token revocation + suppression (Hydrogen Task 0/3).
 create table if not exists public.interest_tokens (
   id uuid primary key default gen_random_uuid(),

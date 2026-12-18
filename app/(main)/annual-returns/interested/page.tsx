@@ -4,7 +4,7 @@ import InterestedClient from "@/components/annual-returns/InterestedClient";
 import { interestLinksConfigured, verifyInterestToken } from "@/lib/annual-returns/interest-token";
 
 export const metadata: Metadata = {
-  title: "Confirm Interest — CAC Annual Returns Help",
+  title: "Confirm Interest, CAC Annual Returns Help",
   description: "Confirm your interest in BuduTech annual returns help for your company.",
   robots: { index: false, follow: false },
 };

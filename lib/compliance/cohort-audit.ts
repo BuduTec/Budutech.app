@@ -75,7 +75,7 @@ export function auditCohort(rows: CohortRow[], suppressedInput: Set<string> = ne
       ? row.notes.toLowerCase().slice(0, 2000) : "";
     const mismatchResolved = /mismatch[^.]{0,40}(resolved|cleared|fixed)/.test(notes)
       || notes.includes("no mismatch");
-    if (!mismatchResolved && /rc mismatch|mismatch\s*[-–—]?\s*verify/.test(notes)) {
+    if (!mismatchResolved && /rc mismatch|mismatch\s*[-\u2013\u2014]?\s*verify/.test(notes)) {
       mismatchFlagged++; excluded.push({ rc, reason: "RC mismatch - verify" }); continue;
     }
     const rawEmail = typeof row.email === "string" ? row.email.trim() : "";

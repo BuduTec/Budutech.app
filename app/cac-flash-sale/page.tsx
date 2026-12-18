@@ -117,7 +117,7 @@ const faqs = [
   },
   {
     q: "When does the offer end?",
-    a: "9 December 2026, or when the 10 slots fill — whichever comes first.",
+    a: "9 December 2026, or when the 10 slots fill, whichever comes first.",
   },
   {
     q: "What do I need to provide?",
@@ -234,7 +234,7 @@ export default function CACFlashSalePage() {
                   Register your Limited Company at 50% off.
                 </h1>
                 <p className="mt-6 text-lg leading-relaxed text-slate-600">
-                  A Private Limited Company with ₦1,000,000 share capital — Certificate of
+                  A Private Limited Company with ₦1,000,000 share capital, Certificate of
                   Incorporation, Status Report, MEMART, Stamp Duty and TIN included. Only 10
                   slots, and the offer ends 9 December 2026.
                 </p>
@@ -262,7 +262,7 @@ export default function CACFlashSalePage() {
                     </p>
                     <p className="flex items-center gap-2">
                       <Check size={17} className="shrink-0 text-brand-yellow" />
-                      <span>Total ₦42,500 — the ₦26,000 deposit is not the total cost</span>
+                      <span>Total ₦42,500, the ₦26,000 deposit is not the total cost</span>
                     </p>
                   </div>
                 </div>
@@ -317,7 +317,7 @@ export default function CACFlashSalePage() {
                       <h2 className="text-2xl font-black text-brand-ink">Claim your slot</h2>
                       <p className="mt-2 text-sm leading-relaxed text-slate-600">
                         Fill this in and send your details on WhatsApp. Filling the form does not
-                        secure your slot — your slot is secured only when your ₦26,000 deposit is
+                        secure your slot, your slot is secured only when your ₦26,000 deposit is
                         confirmed.
                       </p>
                       <div className="mt-6 space-y-4">
@@ -475,7 +475,7 @@ export default function CACFlashSalePage() {
                 Everything included for ₦42,500.
               </h2>
               <p className="mt-4 text-lg text-slate-600">
-                A Private Limited Company with ₦1,000,000 share capital — no hidden extras.
+                A Private Limited Company with ₦1,000,000 share capital, no hidden extras.
               </p>
             </div>
             <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -568,7 +568,7 @@ export default function CACFlashSalePage() {
             <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
               {[
                 ["01", "Fill the form", "Tell us your name, email, WhatsApp number and proposed company name."],
-                ["02", "Send your details on WhatsApp", "Your message is prepared for you — one tap sends it to BuduTech."],
+                ["02", "Send your details on WhatsApp", "Your message is prepared for you, one tap sends it to BuduTech."],
                 ["03", "Pay ₦26,000 to secure your slot", "Pay to Kuda Microfinance Bank, 3003985291 (BuduTech Services Ltd). Your slot is confirmed only when payment is confirmed."],
                 ["04", "We register your company", "You receive your Certificate of Incorporation, Status Report, MEMART, Stamp Duty and TIN. Pay the ₦16,500 balance on completion."],
               ].map(([n, t, d]) => (
@@ -620,7 +620,7 @@ export default function CACFlashSalePage() {
       {/* Footer */}
       <footer className="border-t border-slate-200 bg-white py-10">
         <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          <p className="text-sm font-black text-brand-ink">BuduTech Services LTD — RC 9626592</p>
+          <p className="text-sm font-black text-brand-ink">BuduTech Services LTD, RC 9626592</p>
           <p className="mt-2 text-sm text-slate-500">
             CAC Flash Sale: 2–9 December 2026, or until the 10 slots fill. WhatsApp{" "}
             {site.phone}.
