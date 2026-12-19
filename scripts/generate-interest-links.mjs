@@ -2,15 +2,16 @@
 // Generate signed per-company CAC email links for Sender import.
 // 2024 (and earlier) cohort: intent=interested, CTA "I'm interested".
 // 2025 cohort: intent=january_reminder, CTA "Remind me in January".
-// Usage: INTEREST_LINK_SECRET=<Vercel secret> node scripts/generate-interest-links.mjs in.csv out.csv
+// Usage: INTEREST_LINK_SECRET_V2=<Vercel secret> node scripts/generate-interest-links.mjs in.csv out.csv
+// Falls back to INTEREST_LINK_SECRET when V2 is not set.
 // Input: email,company_name,rc_number,registration_date
 // Output adds: registration_year,registration_date_display,cta_label,cta_url,interested_url,read_more_url
 import { createCipheriv, createHash, randomBytes } from "crypto";
 import { readFileSync, writeFileSync } from "fs";
 
-const secret = process.env.INTEREST_LINK_SECRET?.trim();
+const secret = (process.env.INTEREST_LINK_SECRET_V2 || process.env.INTEREST_LINK_SECRET)?.trim();
 if (!secret || secret.length < 24) {
-  console.error("Set INTEREST_LINK_SECRET (24+ chars), identical to the Vercel value.");
+  console.error("Set INTEREST_LINK_SECRET_V2 (24+ chars), identical to the Vercel value.");
   process.exit(1);
 }
 const [input, output] = process.argv.slice(2);
