@@ -242,7 +242,7 @@ function emailShell(args: { heading: string; bodyHtml: string }): string {
     `<div style="margin:0;padding:24px 12px;background-color:#eef2f7;font-family:Arial,Helvetica,sans-serif;">`,
     `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="max-width:600px;margin:0 auto;background-color:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #dbe3ee;">`,
     `<tr><td style="background-color:#0b1f3a;padding:22px 28px;">`,
-    `<img src="https://budutech.app/brand/budutech-logo-lockup-white-480.png" width="240" alt="BuduTech Services LTD, RC 9626592" style="display:block;width:240px;max-width:100%;height:auto;border:0;">`,
+    `<img src="https://www.budutech.app/brand/budutech-logo-lockup-white-480.png" width="240" alt="BuduTech Services LTD, RC 9626592" style="display:block;width:240px;max-width:100%;height:auto;border:0;">`,
     `</td></tr>`,
     `<tr><td style="height:4px;background-color:#16a34a;font-size:0;line-height:0;">&nbsp;</td></tr>`,
     `<tr><td style="padding:28px;">`,

@@ -78,8 +78,8 @@ for (const row of rows.slice(1)) {
     email, intent, exp,
   }), "utf8"), cipher.final()]);
   const token = [iv, body, cipher.getAuthTag()].map((b) => b.toString("base64url")).join(".");
-  const url = `https://budutech.app/annual-returns/interested?t=${token}`;
-  out.push([...row, String(year), display, ctaLabel, url, url, "https://budutech.app/annual-returns"]);
+  const url = `https://www.budutech.app/annual-returns/interested?t=${token}`;
+  out.push([...row, String(year), display, ctaLabel, url, url, "https://www.budutech.app/annual-returns"]);
 }
 writeFileSync(output, out.map((r) => r.map(csvCell).join(",")).join("\n") + "\n");
 console.log(`Wrote ${out.length - 1} rows to ${output} (${skipped} skipped). Links expire in 90 days.`);
