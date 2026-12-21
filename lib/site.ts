@@ -7,7 +7,7 @@ export const site = {
 
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://budutech.app",
+    "https://www.budutech.app",
 
   blogUrl:
     process.env.NEXT_PUBLIC_BLOG_URL ||
