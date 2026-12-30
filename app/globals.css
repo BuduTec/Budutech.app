@@ -42,3 +42,24 @@ button, input, textarea, select { font: inherit; }
 }
 .prose-lite p { color: var(--muted); line-height: 1.8; }
 .prose-lite li { margin-top: 8px; color: var(--muted); }
+
+/* Premium motion layer, 2026-12-30: opacity and transform only, no layout shift. */
+html{scroll-behavior:smooth}
+body{animation:bt-page-in .55s ease-out both}
+@keyframes bt-page-in{from{opacity:0}to{opacity:1}}
+@keyframes bt-reveal{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){
+  main>section,main article{animation:bt-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+}
+a,button{transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease,color .25s ease,border-color .25s ease,opacity .25s ease}
+@media(hover:hover) and (pointer:fine){
+  main article,.card{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
+  main article:hover,.card:hover{transform:translateY(-5px)}
+  button:hover,a[class*="btn"]:hover{transform:translateY(-2px)}
+  button:active,a[class*="btn"]:active{transform:translateY(0) scale(.98)}
+  main img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
