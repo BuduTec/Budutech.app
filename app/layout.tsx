@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { site } from "@/lib/site";
 import Analytics from "@/components/Analytics";
+import Motion from "@/components/Motion";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -71,7 +72,7 @@ const websiteSchema = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-NG" suppressHydrationWarning>
-      <body suppressHydrationWarning>
+      <body suppressHydrationWarning><Motion />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c") }}

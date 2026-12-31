@@ -45,21 +45,36 @@ button, input, textarea, select { font: inherit; }
 
 /* Premium motion layer, 2026-12-30: opacity and transform only, no layout shift. */
 html{scroll-behavior:smooth}
-body{animation:bt-page-in .55s ease-out both}
-@keyframes bt-page-in{from{opacity:0}to{opacity:1}}
-@keyframes bt-reveal{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* BuduTech motion v2: visible on mobile, premium, reduced-motion safe */
+html{scroll-behavior:smooth}
+body{-webkit-tap-highlight-color:transparent}
+@keyframes bt-rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes bt-rise-sm{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes bt-glow{0%,100%{box-shadow:0 6px 18px rgba(37,99,235,.28)}50%{box-shadow:0 10px 30px rgba(37,99,235,.5)}}
+@keyframes bt-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+main .eyebrow,main .pill{animation:bt-rise-sm .7s cubic-bezier(.22,1,.36,1) .05s both}
+main h1{animation:bt-rise .85s cubic-bezier(.22,1,.36,1) .15s both}
+main h1~p{animation:bt-rise .85s cubic-bezier(.22,1,.36,1) .32s both}
+main h1~div{animation:bt-rise .85s cubic-bezier(.22,1,.36,1) .48s both}
+header{animation:bt-rise-sm .6s cubic-bezier(.22,1,.36,1) both}
+.bt-reveal{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
+.bt-reveal.bt-in{opacity:1;transform:none}
 @supports (animation-timeline:view()){
-  main>section,main article{animation:bt-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  main section:not(:first-of-type),main article{animation:bt-rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
 }
-a,button{transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease,color .25s ease,border-color .25s ease,opacity .25s ease}
+.btn-primary,a.btn-primary,main a[class*="bg-brand-blue"]{animation:bt-glow 3.2s ease-in-out 1.2s infinite}
+main section:first-of-type .card-elevated,.hero .badge{animation:bt-float 5s ease-in-out 1s infinite}
+a,button{transition:transform .18s ease,box-shadow .25s ease,background-color .25s ease,color .25s ease,border-color .25s ease,opacity .25s ease}
+a:active,button:active{transform:scale(.96)}
+.card:active,.card-bt:active,.card-elevated:active,main article:active{transform:scale(.985)}
 @media(hover:hover) and (pointer:fine){
-  main article,.card{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
-  main article:hover,.card:hover{transform:translateY(-5px)}
-  button:hover,a[class*="btn"]:hover{transform:translateY(-2px)}
-  button:active,a[class*="btn"]:active{transform:translateY(0) scale(.98)}
-  main img{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+  .card,.card-bt,.card-elevated,main article{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
+  .card:hover,.card-bt:hover,.card-elevated:hover,main article:hover{transform:translateY(-6px)}
+  button:hover{transform:translateY(-2px)}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
+  .bt-reveal{opacity:1!important;transform:none!important}
 }
